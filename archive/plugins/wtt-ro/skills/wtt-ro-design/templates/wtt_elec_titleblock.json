@@ -1,0 +1,124 @@
+{
+ "source": "\\\\10.15.5.57\\Design share\\ELECTRICAL DESIGN\\PROJECTS 2024 (ELECTRICAL)\\WTT-0447 BHILWARA SPINNERS\\DRAWINGS\\ELECTRICAL WIRING DRAWING\\ASBUILT\\03.02.2025\\03.02.2025 BILWARA PRETREATMENT.dwg",
+ "ref_sheet": "06 OF 48",
+ "frame": [
+  0.55,
+  -2.62,
+  555.32,
+  297.32
+ ],
+ "fields": {
+  "name": {
+   "x": 346.33,
+   "y": 62.18,
+   "h": 1.84,
+   "align": 0,
+   "style": "TimesNew",
+   "ref": "BHILWARA SPINNERS LTD"
+  },
+  "industry": {
+   "x": 346.21,
+   "y": 55.79,
+   "h": 1.84,
+   "align": 0,
+   "style": "TimesNew",
+   "ref": "Effluent Water Treatment Plant"
+  },
+  "description": {
+   "x": 346.65,
+   "y": 47.87,
+   "h": 1.84,
+   "align": 0,
+   "style": "TimesNew",
+   "ref": "SINGLE LINE DIAGRAM"
+  },
+  "drawing_no": {
+   "x": 382.78,
+   "y": 35.18,
+   "h": 1.84,
+   "align": 0,
+   "style": "TimesNew",
+   "ref": "WTT-0447-ELE-1"
+  },
+  "date": {
+   "x": 336.15,
+   "y": 40.47,
+   "h": 1.84,
+   "align": 0,
+   "style": "TimesNew",
+   "ref": "27-03-2024"
+  },
+  "format": {
+   "x": 357.21,
+   "y": 35.45,
+   "h": 1.84,
+   "align": 0,
+   "style": "TimesNew",
+   "ref": "A4"
+  },
+  "sheet": {
+   "x": 367.47,
+   "y": 35.45,
+   "h": 1.84,
+   "align": 0,
+   "style": "TimesNew",
+   "ref": "06 OF 48"
+  },
+  "scale": {
+   "x": 336.06,
+   "y": 35.01,
+   "h": 1.84,
+   "align": 0,
+   "style": "TimesNew",
+   "ref": "Not For Scale"
+  },
+  "rev": {
+   "x": 341.26,
+   "y": 12.13,
+   "h": 1.84,
+   "align": 0,
+   "style": "TimesNew",
+   "ref": "R0"
+  },
+  "approved": {
+   "x": 341.26,
+   "y": 17.88,
+   "h": 1.84,
+   "align": 0,
+   "style": "TimesNew",
+   "ref": "VH"
+  },
+  "checked": {
+   "x": 341.26,
+   "y": 23.41,
+   "h": 1.84,
+   "align": 0,
+   "style": "TimesNew",
+   "ref": "SM"
+  },
+  "nationality": {
+   "x": 403.13,
+   "y": 55.12,
+   "h": 1.84,
+   "align": 0,
+   "style": "TimesNew",
+   "ref": "INDIA"
+  },
+  "project": {
+   "x": 402.66,
+   "y": 40.9,
+   "h": 1.84,
+   "align": 0,
+   "style": "TimesNew",
+   "ref": "WTT-0447"
+  },
+  "drawn": {
+   "x": 341.26,
+   "y": 29.18,
+   "h": 1.57,
+   "align": 0,
+   "style": "TimesNew",
+   "ref": "DM"
+  }
+ }
+}

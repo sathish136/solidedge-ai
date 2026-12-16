@@ -1,0 +1,31 @@
+{
+  "project": "SAMPLE-STP",
+  "client": "Sample client",
+  "system": "STP-MBBR",
+  "flow_m3d": 500,
+  "hours": 24,
+  "rev": "A",
+  "quality": {
+    "BOD (mg/L)": [
+      "250",
+      "< 10"
+    ],
+    "COD (mg/L)": [
+      "500",
+      "< 50"
+    ],
+    "TSS (mg/L)": [
+      "300",
+      "< 10"
+    ]
+  },
+  "overrides": {
+    "MBBR": {
+      "sizing": {
+        "hrt_h": 10
+      }
+    }
+  },
+  "remove": [],
+  "insert_after": {}
+}

@@ -1,0 +1,915 @@
+{
+  "_readme": "Equipment library. Each key is a unit type that systems use by name. symbol = how it is drawn (tank, vessel, tower, clarifier, membrane, pump, cartridge, strainer, screen, uv, hx, evaporator, dryer, press). prefix = tag prefix. sizing = one rule (hrt_h, velocity_mh, slr_m3m2d, flux_lmh, head_m). instruments = balloon codes. outputs = side streams [{kind, to}]. Tank options: aeration, agitator, media, cassette, baffles, decanter, skimmer, hopper, tall, w. Any key can be overridden in a system step or a project.",
+  "_instrument_functions": {
+    "LT": "Level transmitter",
+    "LS": "Level switch",
+    "LSL": "Low level switch",
+    "FIT": "Flow indicating transmitter",
+    "FT": "Flow transmitter",
+    "PI": "Pressure gauge",
+    "PIT": "Pressure indicating transmitter",
+    "PDIT": "Differential pressure transmitter",
+    "pH": "pH analyser",
+    "ORP": "ORP analyser",
+    "CIT": "Conductivity analyser",
+    "DO": "Dissolved oxygen analyser",
+    "TT": "Temperature transmitter",
+    "TBD": "Turbidity analyser",
+    "MLSS": "MLSS analyser",
+    "TMP": "Trans-membrane pressure",
+    "Cl": "Residual chlorine analyser",
+    "SiO2": "Silica analyser",
+    "TSS": "TSS analyser"
+  },
+  "raw_tank": {
+    "symbol": "tank",
+    "prefix": "T",
+    "name": "Raw water tank",
+    "sizing": {
+      "hrt_h": 2
+    },
+    "instruments": [
+      "LT"
+    ]
+  },
+  "collection_tank": {
+    "symbol": "tank",
+    "prefix": "T",
+    "name": "Collection tank",
+    "sizing": {
+      "hrt_h": 2
+    },
+    "instruments": [
+      "LT"
+    ]
+  },
+  "treated_tank": {
+    "symbol": "tank",
+    "prefix": "T",
+    "name": "Treated water tank",
+    "sizing": {
+      "hrt_h": 2
+    },
+    "instruments": [
+      "LT"
+    ]
+  },
+  "equalization_tank": {
+    "symbol": "tank",
+    "prefix": "T",
+    "name": "Equalization tank",
+    "aeration": true,
+    "w": 140,
+    "sizing": {
+      "hrt_h": 8
+    },
+    "instruments": [
+      "LT",
+      "pH"
+    ]
+  },
+  "oil_grease_trap": {
+    "symbol": "tank",
+    "prefix": "T",
+    "name": "Oil & grease trap",
+    "skimmer": true,
+    "w": 110,
+    "sizing": {
+      "hrt_h": 0.5
+    },
+    "outputs": [
+      {
+        "kind": "oil",
+        "to": "Oil to drum"
+      }
+    ]
+  },
+  "anoxic_tank": {
+    "symbol": "tank",
+    "prefix": "T",
+    "name": "Anoxic tank",
+    "agitator": true,
+    "sizing": {
+      "hrt_h": 3
+    },
+    "instruments": [
+      "ORP"
+    ]
+  },
+  "aeration_tank": {
+    "symbol": "tank",
+    "prefix": "T",
+    "name": "Aeration tank",
+    "aeration": true,
+    "w": 150,
+    "sizing": {
+      "hrt_h": 12
+    },
+    "instruments": [
+      "DO",
+      "MLSS"
+    ]
+  },
+  "mbbr_tank": {
+    "symbol": "tank",
+    "prefix": "T",
+    "name": "MBBR reactor",
+    "aeration": true,
+    "media": true,
+    "w": 150,
+    "sizing": {
+      "hrt_h": 8
+    },
+    "instruments": [
+      "DO"
+    ]
+  },
+  "sbr_tank": {
+    "symbol": "tank",
+    "prefix": "T",
+    "name": "SBR basin",
+    "aeration": true,
+    "decanter": true,
+    "w": 150,
+    "count": 2,
+    "sizing": {
+      "hrt_h": 16
+    },
+    "instruments": [
+      "LT",
+      "DO"
+    ],
+    "outputs": [
+      {
+        "kind": "sludge",
+        "to": "Excess sludge"
+      }
+    ]
+  },
+  "mbr_tank": {
+    "symbol": "tank",
+    "prefix": "T",
+    "name": "MBR tank",
+    "aeration": true,
+    "cassette": true,
+    "w": 150,
+    "sizing": {
+      "flux_lmh": 18
+    },
+    "instruments": [
+      "LT",
+      "TMP"
+    ],
+    "outputs": [
+      {
+        "kind": "sludge",
+        "to": "Excess sludge"
+      }
+    ]
+  },
+  "flash_mixer": {
+    "symbol": "tank",
+    "prefix": "T",
+    "name": "Flash mixer",
+    "agitator": true,
+    "w": 120,
+    "sizing": {
+      "hrt_h": 0.05
+    },
+    "instruments": [
+      "pH"
+    ]
+  },
+  "flocculator": {
+    "symbol": "tank",
+    "prefix": "T",
+    "name": "Flocculator",
+    "agitator": true,
+    "w": 120,
+    "sizing": {
+      "hrt_h": 0.33
+    }
+  },
+  "tube_settler": {
+    "symbol": "tank",
+    "prefix": "T",
+    "name": "Tube settler",
+    "hopper": true,
+    "w": 130,
+    "sizing": {
+      "slr_m3m2d": 24
+    },
+    "outputs": [
+      {
+        "kind": "sludge",
+        "to": "Sludge to holding tank"
+      }
+    ]
+  },
+  "primary_clarifier": {
+    "symbol": "clarifier",
+    "prefix": "CL",
+    "name": "Primary clarifier",
+    "sizing": {
+      "slr_m3m2d": 30
+    },
+    "outputs": [
+      {
+        "kind": "sludge",
+        "to": "Sludge to holding tank"
+      }
+    ]
+  },
+  "secondary_clarifier": {
+    "symbol": "clarifier",
+    "prefix": "CL",
+    "name": "Secondary clarifier",
+    "sizing": {
+      "slr_m3m2d": 20
+    },
+    "outputs": [
+      {
+        "kind": "sludge",
+        "to": "RAS / excess sludge"
+      }
+    ]
+  },
+  "chlorine_contact_tank": {
+    "symbol": "tank",
+    "prefix": "T",
+    "name": "Chlorine contact tank",
+    "baffles": true,
+    "w": 120,
+    "sizing": {
+      "hrt_h": 0.5
+    },
+    "instruments": [
+      "Cl"
+    ]
+  },
+  "neutralization_tank": {
+    "symbol": "tank",
+    "prefix": "T",
+    "name": "Neutralization tank",
+    "agitator": true,
+    "sizing": {
+      "hrt_h": 1
+    },
+    "instruments": [
+      "pH"
+    ]
+  },
+  "sludge_holding_tank": {
+    "symbol": "tank",
+    "prefix": "T",
+    "name": "Sludge holding tank",
+    "aeration": true,
+    "hopper": true,
+    "w": 120,
+    "sizing": {
+      "hrt_h": 24
+    },
+    "instruments": [
+      "LT"
+    ]
+  },
+  "mee_feed_tank": {
+    "symbol": "tank",
+    "prefix": "T",
+    "name": "MEE feed tank",
+    "agitator": true,
+    "sizing": {
+      "hrt_h": 8
+    },
+    "instruments": [
+      "LT"
+    ]
+  },
+  "feed_pump": {
+    "symbol": "pump",
+    "prefix": "P",
+    "name": "Feed pumps",
+    "duty": "1W+1S",
+    "sizing": {
+      "head_m": 30
+    },
+    "instruments": [
+      "PI"
+    ]
+  },
+  "transfer_pump": {
+    "symbol": "pump",
+    "prefix": "P",
+    "name": "Transfer pumps",
+    "duty": "1W+1S",
+    "sizing": {
+      "head_m": 25
+    },
+    "instruments": [
+      "PI"
+    ]
+  },
+  "filter_feed_pump": {
+    "symbol": "pump",
+    "prefix": "P",
+    "name": "Filter feed pumps",
+    "duty": "1W+1S",
+    "sizing": {
+      "head_m": 35
+    },
+    "instruments": [
+      "PI"
+    ]
+  },
+  "hp_pump": {
+    "symbol": "pump",
+    "prefix": "P",
+    "name": "High pressure pump, VFD",
+    "duty": "1W",
+    "sizing": {
+      "head_m": 150
+    },
+    "instruments": [
+      "PIT"
+    ]
+  },
+  "sludge_pump": {
+    "symbol": "pump",
+    "prefix": "P",
+    "name": "Sludge pumps",
+    "duty": "1W+1S",
+    "sizing": {
+      "head_m": 20
+    }
+  },
+  "permeate_pump": {
+    "symbol": "pump",
+    "prefix": "P",
+    "name": "Permeate pumps",
+    "duty": "1W+1S",
+    "sizing": {
+      "head_m": 15
+    },
+    "instruments": [
+      "PIT"
+    ]
+  },
+  "mgf": {
+    "symbol": "vessel",
+    "prefix": "F",
+    "name": "Multigrade filter",
+    "short": "MGF",
+    "sizing": {
+      "velocity_mh": 10
+    },
+    "instruments": [
+      "PI"
+    ],
+    "outputs": [
+      {
+        "kind": "backwash",
+        "to": "Backwash"
+      }
+    ]
+  },
+  "psf": {
+    "symbol": "vessel",
+    "prefix": "F",
+    "name": "Pressure sand filter",
+    "short": "PSF",
+    "sizing": {
+      "velocity_mh": 12
+    },
+    "instruments": [
+      "PI"
+    ],
+    "outputs": [
+      {
+        "kind": "backwash",
+        "to": "Backwash"
+      }
+    ]
+  },
+  "acf": {
+    "symbol": "vessel",
+    "prefix": "F",
+    "name": "Activated carbon filter",
+    "short": "ACF",
+    "fill": "carbon",
+    "sizing": {
+      "velocity_mh": 12
+    },
+    "instruments": [
+      "PI"
+    ],
+    "outputs": [
+      {
+        "kind": "backwash",
+        "to": "Backwash"
+      }
+    ]
+  },
+  "iron_filter": {
+    "symbol": "vessel",
+    "prefix": "F",
+    "name": "Iron removal filter",
+    "short": "IRF",
+    "sizing": {
+      "velocity_mh": 8
+    },
+    "instruments": [
+      "PI"
+    ],
+    "outputs": [
+      {
+        "kind": "backwash",
+        "to": "Backwash"
+      }
+    ]
+  },
+  "softener": {
+    "symbol": "vessel",
+    "prefix": "SF",
+    "name": "Softener",
+    "short": "Softener",
+    "fill": "resin",
+    "duty": "1W+1S",
+    "sizing": {
+      "velocity_mh": 20
+    },
+    "instruments": [
+      "PI"
+    ],
+    "outputs": [
+      {
+        "kind": "regen",
+        "to": "Regen waste"
+      }
+    ]
+  },
+  "sac": {
+    "symbol": "vessel",
+    "prefix": "IX",
+    "name": "Strong acid cation unit",
+    "short": "SAC",
+    "fill": "resin",
+    "sizing": {
+      "velocity_mh": 20
+    },
+    "instruments": [
+      "PI"
+    ],
+    "outputs": [
+      {
+        "kind": "regen",
+        "to": "Regen to neutralization"
+      }
+    ]
+  },
+  "sba": {
+    "symbol": "vessel",
+    "prefix": "IX",
+    "name": "Strong base anion unit",
+    "short": "SBA",
+    "fill": "resin",
+    "sizing": {
+      "velocity_mh": 20
+    },
+    "instruments": [
+      "CIT",
+      "SiO2"
+    ],
+    "outputs": [
+      {
+        "kind": "regen",
+        "to": "Regen to neutralization"
+      }
+    ]
+  },
+  "mixed_bed": {
+    "symbol": "vessel",
+    "prefix": "IX",
+    "name": "Mixed bed unit",
+    "short": "MB",
+    "fill": "resin",
+    "sizing": {
+      "velocity_mh": 30
+    },
+    "instruments": [
+      "CIT"
+    ],
+    "outputs": [
+      {
+        "kind": "regen",
+        "to": "Regen to neutralization"
+      }
+    ]
+  },
+  "degasser": {
+    "symbol": "tower",
+    "prefix": "DG",
+    "name": "Degasser tower",
+    "short": "Degasser",
+    "fill": "packing",
+    "aeration": true,
+    "sizing": {
+      "velocity_mh": 50
+    },
+    "instruments": [
+      "LT"
+    ]
+  },
+  "bar_screen": {
+    "symbol": "screen",
+    "prefix": "SC",
+    "name": "Bar screen",
+    "size": "Manual, 10 mm",
+    "outputs": [
+      {
+        "kind": "screenings",
+        "to": "Screenings"
+      }
+    ]
+  },
+  "fine_screen": {
+    "symbol": "screen",
+    "prefix": "SC",
+    "name": "Fine screen",
+    "size": "Mechanical, 2 mm",
+    "outputs": [
+      {
+        "kind": "screenings",
+        "to": "Screenings"
+      }
+    ]
+  },
+  "auto_strainer": {
+    "symbol": "strainer",
+    "prefix": "STR",
+    "name": "Self-cleaning strainer",
+    "size": "100 µm",
+    "instruments": [
+      "PDIT"
+    ],
+    "outputs": [
+      {
+        "kind": "drain",
+        "to": "Flush"
+      }
+    ]
+  },
+  "cartridge_filter": {
+    "symbol": "cartridge",
+    "prefix": "CF",
+    "name": "Cartridge filter",
+    "size": "5 µm, SS316",
+    "instruments": [
+      "PDIT"
+    ]
+  },
+  "uf": {
+    "symbol": "membrane",
+    "prefix": "UF",
+    "name": "Ultrafiltration skid",
+    "flow_factor": 0.95,
+    "sizing": {
+      "flux_lmh": 50
+    },
+    "instruments": [
+      "PIT",
+      "PDIT",
+      "FIT",
+      "TBD"
+    ],
+    "outputs": [
+      {
+        "kind": "backwash",
+        "to": "Backwash / CEB waste"
+      }
+    ]
+  },
+  "ro": {
+    "symbol": "membrane",
+    "prefix": "RO",
+    "name": "RO skid",
+    "flow_factor": 0.75,
+    "sizing": {
+      "flux_lmh": 15
+    },
+    "instruments": [
+      "PIT",
+      "FIT",
+      "CIT"
+    ],
+    "outputs": [
+      {
+        "kind": "reject",
+        "to": "RO reject"
+      }
+    ]
+  },
+  "uv": {
+    "symbol": "uv",
+    "prefix": "UV",
+    "name": "UV disinfection",
+    "instruments": [
+      "FIT"
+    ]
+  },
+  "preheater": {
+    "symbol": "hx",
+    "prefix": "HE",
+    "name": "Feed preheater",
+    "instruments": [
+      "TT"
+    ]
+  },
+  "mee": {
+    "symbol": "evaporator",
+    "prefix": "MEE",
+    "name": "Multiple effect evaporator (3 effects, steam heated)",
+    "instruments": [
+      "TT",
+      "PIT",
+      "LT"
+    ],
+    "outputs": [
+      {
+        "kind": "condensate",
+        "to": "Condensate"
+      }
+    ]
+  },
+  "atfd": {
+    "symbol": "dryer",
+    "prefix": "ATFD",
+    "name": "Agitated thin film dryer",
+    "instruments": [
+      "TT",
+      "PIT"
+    ],
+    "outputs": [
+      {
+        "kind": "solids",
+        "to": "Salt / solids to disposal"
+      }
+    ]
+  },
+  "filter_press": {
+    "symbol": "press",
+    "prefix": "FP",
+    "name": "Filter press",
+    "outputs": [
+      {
+        "kind": "solids",
+        "to": "Sludge cake"
+      }
+    ]
+  },
+  "screw_press": {
+    "symbol": "press",
+    "prefix": "SP",
+    "name": "Screw press",
+    "outputs": [
+      {
+        "kind": "solids",
+        "to": "Sludge cake"
+      }
+    ]
+  },
+  "mbr_hf_tank": {
+    "symbol": "tank",
+    "prefix": "T",
+    "name": "MBR tank (hollow-fibre cassettes)",
+    "aeration": true,
+    "cassette": true,
+    "w": 170,
+    "sizing": {
+      "flux_lmh": 18
+    },
+    "instruments": [
+      "LT"
+    ],
+    "outputs": [
+      {
+        "kind": "recycle",
+        "to": "Recirculation 4 x Q to distribution / denitrification tank"
+      },
+      {
+        "kind": "sludge",
+        "to": "Excess sludge to thickener"
+      }
+    ]
+  },
+  "bubble_trap": {
+    "symbol": "vessel",
+    "prefix": "BT",
+    "name": "Bubble trap",
+    "short": "BT",
+    "sizing": {
+      "velocity_mh": 60
+    },
+    "instruments": [
+      "PI",
+      "PIT"
+    ]
+  },
+  "mbr_permeate_pump": {
+    "symbol": "pump",
+    "prefix": "SMP",
+    "name": "MBR permeate pumps (VFD, self priming)",
+    "duty": "1W+1S",
+    "sizing": {
+      "head_m": 10
+    },
+    "instruments": [
+      "FIT"
+    ]
+  },
+  "mbr_permeate_tank": {
+    "symbol": "tank",
+    "prefix": "T",
+    "name": "MBR permeate tank",
+    "sizing": {
+      "hrt_h": 1
+    },
+    "instruments": [
+      "LS",
+      "LSL"
+    ],
+    "outputs": [
+      {
+        "kind": "backwash",
+        "to": "Backwash pumps (VFD) + CEB"
+      }
+    ]
+  },
+  "recirculation_pump": {
+    "symbol": "pump",
+    "prefix": "OIP",
+    "name": "MBR recirculation pumps (4 x Q)",
+    "duty": "2W+1S",
+    "sizing": {
+      "head_m": 10
+    },
+    "instruments": []
+  },
+  "denitrification_tank": {
+    "symbol": "tank",
+    "prefix": "T",
+    "name": "Denitrification tank",
+    "agitator": true,
+    "w": 150,
+    "sizing": {
+      "hrt_h": 3
+    },
+    "instruments": [],
+    "outputs": []
+  },
+  "lifting_sump": {
+    "symbol": "tank",
+    "prefix": "T",
+    "name": "Lifting pump sump",
+    "sizing": {
+      "hrt_h": 0.5
+    },
+    "instruments": [
+      "LS"
+    ]
+  },
+  "srs_tank": {
+    "symbol": "tank",
+    "prefix": "T",
+    "name": "SRS tank",
+    "aeration": true,
+    "sizing": {
+      "hrt_h": 1
+    },
+    "instruments": [],
+    "outputs": [
+      {
+        "kind": "recycle",
+        "to": "RAS to distribution / denitrification tank"
+      },
+      {
+        "kind": "sludge",
+        "to": "Excess sludge to thickener"
+      }
+    ]
+  },
+  "sludge_thickener": {
+    "symbol": "tank",
+    "prefix": "T",
+    "name": "Biological sludge thickener",
+    "hopper": true,
+    "agitator": true,
+    "w": 120,
+    "sizing": {
+      "hrt_h": 12
+    },
+    "instruments": [],
+    "outputs": [
+      {
+        "kind": "sludge",
+        "to": "To belt press feed pumps (-1000)"
+      },
+      {
+        "kind": "overflow",
+        "to": "Overflow to EQ / CFT"
+      }
+    ],
+    "notes": "On the pre-treatment sheet. RCC hopper with picket-fence stirrer; BV DN50 min under the hopper."
+  },
+  "chemical_sludge_thickener": {
+    "symbol": "tank",
+    "prefix": "T",
+    "name": "Chemical sludge thickener",
+    "hopper": true,
+    "agitator": true,
+    "w": 120,
+    "sizing": {
+      "hrt_h": 12
+    },
+    "instruments": [],
+    "optional": true,
+    "inputs": [
+      {
+        "kind": "sludge",
+        "from": "Sludge from SBRS lamella, CTS lamella and CTS tank drain"
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "sludge",
+        "to": "To belt press feed pumps (-1000)"
+      },
+      {
+        "kind": "overflow",
+        "to": "Overflow (joined)"
+      }
+    ],
+    "notes": "Only when the project opts for it; drawn beside the biological thickener (parallel, own inlet flag), not in series. Add it with custom_system or an override."
+  },
+  "belt_press_feed_pump": {
+    "symbol": "pump",
+    "prefix": "SMP",
+    "name": "Belt press feed pumps",
+    "count": 2,
+    "standby": 1,
+    "line": "sludge",
+    "sizing": {
+      "head_m": 20
+    },
+    "valves": [
+      "BV",
+      "NRV"
+    ],
+    "notes": "Sludge handling sheet (-1000) only."
+  },
+  "poly_dosing_unit": {
+    "symbol": "tank",
+    "prefix": "E",
+    "name": "Polyelectrolyte dosing unit",
+    "agitator": true,
+    "w": 90,
+    "sizing": {
+      "hrt_h": 2
+    },
+    "instruments": [
+      "LT"
+    ],
+    "notes": "Preparation tank with agitator and dosing pumps; sludge handling sheet (-1000) only."
+  },
+  "belt_press": {
+    "symbol": "press",
+    "prefix": "E",
+    "name": "Belt press",
+    "outputs": [
+      {
+        "kind": "solids",
+        "to": "Sludge cake (screw pumps)"
+      },
+      {
+        "kind": "water",
+        "to": "Filtrate to belt press drain tank"
+      }
+    ],
+    "notes": "Sludge handling sheet (-1000) only."
+  },
+  "belt_press_drain_tank": {
+    "symbol": "tank",
+    "prefix": "T",
+    "name": "Belt press drain tank",
+    "w": 100,
+    "sizing": {
+      "hrt_h": 4
+    },
+    "outputs": [
+      {
+        "kind": "water",
+        "to": "Filtrate to equalization / feed tank"
+      }
+    ],
+    "notes": "Sludge handling sheet (-1000) only."
+  }
+}

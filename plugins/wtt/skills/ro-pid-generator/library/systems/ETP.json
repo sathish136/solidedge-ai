@@ -1,0 +1,126 @@
+{
+  "code": "ETP",
+  "title": "Effluent treatment plant",
+  "trains": [
+    {
+      "title": "Liquid line",
+      "from": "Raw effluent",
+      "to": "Treated effluent to ZLD / reuse",
+      "steps": [
+        {
+          "id": "SC",
+          "unit": "bar_screen"
+        },
+        {
+          "id": "OGT",
+          "unit": "oil_grease_trap"
+        },
+        {
+          "id": "EQT",
+          "unit": "equalization_tank"
+        },
+        {
+          "id": "LP",
+          "unit": "feed_pump",
+          "name": "Effluent transfer pumps"
+        },
+        {
+          "id": "FM",
+          "unit": "flash_mixer",
+          "dosing": [
+            "Lime",
+            "Alum / FeCl3"
+          ]
+        },
+        {
+          "id": "FLC",
+          "unit": "flocculator",
+          "dosing": [
+            "Polyelectrolyte"
+          ]
+        },
+        {
+          "id": "PC",
+          "unit": "primary_clarifier"
+        },
+        {
+          "id": "AT",
+          "unit": "aeration_tank",
+          "dosing": [
+            "Urea / DAP"
+          ]
+        },
+        {
+          "id": "SC2",
+          "unit": "secondary_clarifier"
+        },
+        {
+          "id": "FFP",
+          "unit": "filter_feed_pump"
+        },
+        {
+          "id": "PSF",
+          "unit": "psf"
+        },
+        {
+          "id": "ACF",
+          "unit": "acf"
+        },
+        {
+          "id": "TWT",
+          "unit": "treated_tank",
+          "name": "Treated effluent tank"
+        }
+      ]
+    },
+    {
+      "title": "Sludge thickening (drawn on the pre-treatment sheet)",
+      "line": "sludge",
+      "flow_factor": 0.05,
+      "from": "SRS excess sludge + DAF sludge (REFER -1400)",
+      "to": "To -1000 or client dewatering",
+      "steps": [
+        {
+          "id": "THK",
+          "unit": "sludge_thickener"
+        }
+      ]
+    },
+    {
+      "title": "Sludge dewatering (on the pre-treatment sheet unless a separate sludge sheet is opted)",
+      "line": "sludge",
+      "flow_factor": 0.05,
+      "from": "Thickened sludge (pre-treatment sheet)",
+      "to": "Filtrate to EQ tank; cake by screw pumps",
+      "steps": [
+        {
+          "id": "SP",
+          "unit": "belt_press_feed_pump",
+          "name": "Screw pumps (belt press feed)"
+        },
+        {
+          "id": "BP",
+          "unit": "belt_press",
+          "dosing": [
+            "Polyelectrolyte (cationic / anionic)"
+          ]
+        },
+        {
+          "id": "BPD",
+          "unit": "belt_press_drain_tank"
+        },
+        {
+          "id": "SMP",
+          "unit": "belt_press_feed_pump",
+          "name": "Belt press drain tank pumps"
+        }
+      ],
+      "sheet": "-100",
+      "when": "default; separate sheet only when opted"
+    }
+  ],
+  "notes": [
+    "Return activated sludge from secondary clarifier to aeration tank not drawn.",
+    "Sludge thickeners and the belt press dewatering train are drawn on the pre-treatment sheet by default (WTT-0675-100); a separate sludge sheet (-1000 / -1700) only when the project opts for it."
+  ]
+}

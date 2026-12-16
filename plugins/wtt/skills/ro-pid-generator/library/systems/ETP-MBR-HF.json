@@ -1,0 +1,93 @@
+{
+  "code": "ETP-MBR-HF",
+  "title": "WTT effluent treatment with hollow-fibre MBR",
+  "trains": [
+    {
+      "title": "Liquid line",
+      "from": "Effluent (customer)",
+      "to": "MBR permeate to treated water tank / reuse",
+      "steps": [
+        {
+          "id": "SC",
+          "unit": "bar_screen",
+          "name": "Rotary brush / inclined bar screener"
+        },
+        {
+          "id": "LS",
+          "unit": "lifting_sump"
+        },
+        {
+          "id": "LP",
+          "unit": "feed_pump",
+          "name": "Lifting pumps (submersible, 2W+1S)"
+        },
+        {
+          "id": "EQT",
+          "unit": "equalization_tank"
+        },
+        {
+          "id": "EQP",
+          "unit": "feed_pump",
+          "name": "EQ / bio feed pumps (submersible)",
+          "dosing": [
+            "H2SO4 inline"
+          ]
+        },
+        {
+          "id": "DNT",
+          "unit": "denitrification_tank",
+          "name": "Denitrification tank (flow mixers, cooling towers)"
+        },
+        {
+          "id": "AT",
+          "unit": "aeration_tank",
+          "name": "Biological tank"
+        },
+        {
+          "id": "MBR",
+          "unit": "mbr_hf_tank"
+        },
+        {
+          "id": "BT",
+          "unit": "bubble_trap"
+        },
+        {
+          "id": "PP",
+          "unit": "mbr_permeate_pump"
+        },
+        {
+          "id": "PT",
+          "unit": "mbr_permeate_tank"
+        }
+      ]
+    },
+    {
+      "title": "Sludge handling",
+      "line": "sludge",
+      "flow_factor": 0.03,
+      "from": "Excess sludge from MBR recirculation header",
+      "to": "Filtrate to equalization tank",
+      "steps": [
+        {
+          "id": "SHT",
+          "unit": "sludge_holding_tank"
+        },
+        {
+          "id": "SLP",
+          "unit": "sludge_pump"
+        },
+        {
+          "id": "DEW",
+          "unit": "screw_press",
+          "dosing": [
+            "Polyelectrolyte"
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "WTT standard: hollow-fibre MBR fed directly from the biological tank; no clarifier train. Recirculation 4 x Q from the MBR tank to the distribution / denitrification tank; DAF before or after the EQ as the datasheet's DAF feed pump decides.",
+    "Full drawing rules: references/wtt_mbr_hollow_fibre.md and references/wtt_etp_rules.md. The A3 WTT sheets themselves are produced by WTT-STUDIO."
+  ]
+}

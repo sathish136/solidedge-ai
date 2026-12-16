@@ -1,0 +1,7 @@
+{
+  "name": "wtt",
+  "version": "1.0.0",
+  "description": "WTT International design automation: RO skid 3D (Solid Edge 2026), pressure vessels, PV frames, XpresRoute piping, P&ID, civil GA, RO design + the wtt_design Python package and the Solid Edge MCP server.",
+  "author": { "name": "WTT International" },
+  "keywords": ["solid-edge", "ro-skid", "reverse-osmosis", "piping", "xpresroute", "pid", "civil-ga", "wtt"]
+}

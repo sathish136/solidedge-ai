@@ -1,0 +1,19 @@
+{
+  "project": "SAMPLE-RO",
+  "system": "RO",
+  "permeate_m3h": 10,
+  "recovery_pct": 75,
+  "feed_tds": 1500,
+  "pretreatment": [
+    "MGF",
+    "ACF"
+  ],
+  "dosing": [
+    "Antiscalant",
+    "SMBS"
+  ],
+  "array": [
+    2,
+    1
+  ]
+}

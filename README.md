@@ -1,40 +1,46 @@
-# WTT-Claude-Code - all WTT skills as code
+# solidedge-ai - WTT skills as code
 
-Export of every WTT skill from the Claude account (16-12-2026), laid out for Claude Code / Claude in the IDE.
+All WTT design skills in one Claude Code plugin (`wtt`) plus a Python package (`wtt_design`) holding the rules,
+checks and a runner for every skill script.
 
-## Install on the PC
-1. Unzip to e.g. `D:\WTT-Claude-Code`, then `git init` and commit (recommended).
-2. Open the folder in VS Code / your IDE with Claude Code, or run `claude` in it.
-   The 7 project skills in `.claude/skills/` load automatically.
-3. Install the plugins (Solid Edge MCP server + plugin skills) - in Claude Code:
-   ```
-   /plugin marketplace add D:\WTT-Claude-Code
-   /plugin install wtt-ro@wtt-local
-   ```
-   Install `solidedge@wtt-local` only if you need it alone - `wtt-ro` already includes the same server.
-4. On a different PC, fix the Python path in `plugins/wtt-ro/.mcp.json`.
-5. Copy `.env` (ERP / API keys) into `plugins/wtt-ro/skills/wtt-ro-design/` on the PC - it was never in the export.
-   Run `/skills` and `/mcp` in Claude Code to check everything loaded.
+## Setup on a PC (PowerShell, in this folder)
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup.ps1
+```
+It adds Claude Code to PATH, removes the old project skills folder from the first export, registers this
+marketplace and installs the `wtt` plugin. Then run `claude` here (or open the folder in the Claude desktop
+Code tab / VS Code) and check `/skills` and `/mcp`.
 
-## What is inside (12 skills, nothing left out)
-| Skill | Where | Files |
+Manual install instead: in Claude Code `/plugin marketplace add .` then `/plugin install wtt@wtt-local`.
+Remove the old `wtt-ro` and `solidedge` plugins if they are installed, so Solid Edge tools are not listed twice.
+
+## wtt_design CLI
+```
+python plugins/wtt/wtt.py skills                       # 9 skills, script counts
+python plugins/wtt/wtt.py tools --find sizing          # find a script
+python plugins/wtt/wtt.py run wtt-ro-design/ro_sizing ...
+python plugins/wtt/wtt.py rules --area piping          # all rules by ID (L, P, F, V, S, R, FR, PV, SB)
+python plugins/wtt/wtt.py example inputs > job.json
+python plugins/wtt/wtt.py check-inputs job.json        # before a skid build
+python plugins/wtt/wtt.py check-build measured.json    # after a build
+python plugins/wtt/wtt.py duplicates
+```
+Use in Python: `from wtt_design.rules import validate_inputs, check_build, RULES`.
+
+## Skills (nothing dropped)
+| Skill | From | Notes |
 |---|---|---|
-| wtt-ro-skid-builder | .claude/skills | SKILL.md (newest, 189 lines) |
-| st-piping-skill | .claude/skills | SKILL.md, references, scripts, agents (newest) |
-| ro-pv-frame-builder | .claude/skills | SKILL.md + 6 scripts |
-| ro-pressure-vessel-generator | .claude/skills | SKILL.md + 3 scripts |
-| ro-skid-3d-inputs | .claude/skills | SKILL.md |
-| ro-pid-generator | .claude/skills | SKILL.md, library, projects, scripts, references |
-| wtt-civil-ga | .claude/skills | SKILL.md, scripts, DWG templates, references, example |
-| wtt-ro-design | plugins/wtt-ro | SKILL.md, ~150 scripts, templates, assets, references |
-| wtt-ro-skid-builder (older, 170 lines) | plugins/wtt-ro | SKILL.md |
-| solid-edge-xpresroute (older st-piping) | plugins/wtt-ro | SKILL.md, references |
-| solid-edge | plugins/wtt-ro and plugins/solidedge | SKILL.md (identical) |
-| MCP server `solidedge` | plugins/*/servers/server.py | identical in both plugins |
+| ro-skid-3d-inputs | account skill | rules also in wtt_design.rules |
+| wtt-ro-skid-builder | account skill (newest, incl. WTT-0774 (09) method) | replaces the older wtt-ro copy |
+| ro-pv-frame-builder | account skill | 6 scripts |
+| ro-pressure-vessel-generator | account skill | 3 scripts |
+| st-piping-skill | account skill (newest) | replaces solid-edge-xpresroute |
+| ro-pid-generator | account skill | library + generator |
+| wtt-civil-ga | account skill | 12 scripts, DWG templates |
+| wtt-ro-design | wtt-ro plugin | 112 scripts, templates, assets |
+| solid-edge | wtt-ro / solidedge plugins (identical) | MCP tool guide |
 
-### Duplicates to clean up later
-- `wtt-ro-skid-builder`: project copy is newer (adds the WTT-0774 (09) build method). Consider replacing the plugin copy with it.
-- `st-piping-skill` = newer `solid-edge-xpresroute` (more rules + scripts). Merge into one.
-- `solidedge` plugin is replaced by `wtt-ro`.
+The originals are kept unchanged in `archive/`.
 
-Generic Anthropic skills (docx, xlsx, pptx, pdf, browser, etc.) are not included - they are built in.
+## Not in the repo
+`.env` (API keys), `cache/`, generated designs, `Documents\api` scripts and the WTT library on the share.

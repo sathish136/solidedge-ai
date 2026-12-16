@@ -1,0 +1,12 @@
+{
+  "project": "WTT-1045",
+  "client": "MAHARAJA SHREE UMAID MILLS LTD",
+  "drawing_no": "WTT-1045-900",
+  "rev": "03",
+  "system": "ETP-MBR-HF",
+  "flow_m3d": 500,
+  "hours": 24,
+  "notes": [
+    "Permeate pump 54 m3/h VFD, backwash 54 m3/h, recirculation 2 x 41.5 m3/h, scouring air 1147 m3/h; citric 85 LPH, hypo 435 + 14 LPH."
+  ]
+}

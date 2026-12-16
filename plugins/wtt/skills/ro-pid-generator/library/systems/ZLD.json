@@ -1,0 +1,94 @@
+{
+  "code": "ZLD",
+  "title": "Zero liquid discharge plant",
+  "trains": [
+    {
+      "title": "Membrane section",
+      "from": "Treated effluent from ETP",
+      "to": "Permeate for reuse",
+      "steps": [
+        {
+          "id": "FT",
+          "unit": "raw_tank",
+          "name": "ZLD feed tank"
+        },
+        {
+          "id": "FP",
+          "unit": "feed_pump"
+        },
+        {
+          "id": "UF",
+          "unit": "uf"
+        },
+        {
+          "id": "CF",
+          "unit": "cartridge_filter",
+          "dosing": [
+            "Antiscalant",
+            "SMBS"
+          ]
+        },
+        {
+          "id": "HPP",
+          "unit": "hp_pump",
+          "sizing": {
+            "head_m": 150
+          }
+        },
+        {
+          "id": "RO",
+          "unit": "ro",
+          "outputs": [
+            {
+              "kind": "reject",
+              "to": "Reject to MEE feed tank"
+            }
+          ]
+        },
+        {
+          "id": "PT",
+          "unit": "treated_tank",
+          "name": "Permeate tank"
+        }
+      ]
+    },
+    {
+      "title": "Thermal section",
+      "flow_factor": 0.24,
+      "from": "RO reject",
+      "to": "Vapour to condenser",
+      "steps": [
+        {
+          "id": "MFT",
+          "unit": "mee_feed_tank"
+        },
+        {
+          "id": "MFP",
+          "unit": "feed_pump",
+          "name": "MEE feed pumps"
+        },
+        {
+          "id": "PH",
+          "unit": "preheater"
+        },
+        {
+          "id": "MEE",
+          "unit": "mee",
+          "outputs": [
+            {
+              "kind": "condensate",
+              "to": "Condensate to permeate tank"
+            }
+          ]
+        },
+        {
+          "id": "ATFD",
+          "unit": "atfd"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Thermal section flow = RO reject (about 24 % of feed at 75 % RO recovery after UF)."
+  ]
+}

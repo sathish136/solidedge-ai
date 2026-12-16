@@ -2,7 +2,6 @@
   "name": "wtt-local",
   "owner": { "name": "WTT International" },
   "plugins": [
-    { "name": "wtt-ro", "source": "./plugins/wtt-ro", "description": "Solid Edge MCP + RO design, skid builder, XpresRoute, solid-edge skills" },
-    { "name": "solidedge", "source": "./plugins/solidedge", "description": "Older stand-alone Solid Edge MCP + skill (wtt-ro replaces it)" }
+    { "name": "wtt", "source": "./plugins/wtt", "description": "All WTT design skills + wtt_design package + Solid Edge MCP" }
   ]
 }

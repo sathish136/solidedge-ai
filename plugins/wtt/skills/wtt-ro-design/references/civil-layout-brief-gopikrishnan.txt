@@ -1,0 +1,344 @@
+===== AI layout - STD ZLD MBR Scheme.docx (5554 chars)
+Add a Filtration Room above the RO Feed Tank, RO Permeate Tank, and RO Pump Room, covering the entire combined area of these three rooms.
+Change the existing walls of the RO Feed Tank, RO Permeate Tank, and RO Pump Room to hidden lines, and create the Filtration Room walls above them.
+Apply concrete hatch to the Filtration Room, Screw Press area, and Bulk Storage area according to the drawing scale.
+Create a Blower Room (7 m × 17.5 m) centered on the common wall between Biological Tank 1 and Biological Tank 2, oriented perpendicular to the center wall.
+Create walls around the Blower Room and partition a 3.5 m wide Electrical Panel Room inside it; the remaining area remains the Blower Room.
+Create a 1.2 m wide walkway slab around Biological Tanks 1 &amp; 2 and around the front and back of the Blower Room and Electrical Panel Room, measured from the outer wall edge.
+Connect the Biological Tank walkways to the Blower Room walkways; connect the front walkway to the Distribution Tank slab and the rear walkway to the Lamella Feed Tank slab, centered on the Biological Tanks.
+Cover the entire Distribution Tank area with walkway slab, leaving a 1.84 m × 1.84 m opening at the center.
+Do not cover the Lamella Feed Tank with slab; create a 1.2 m walkway only along the side facing Biological Tanks 1 &amp; 2.
+Create pyramidal hoppers inside the Lamella Settler Tank, CRS Lamella Settler Tank, and Biological Thickener, with a 0.3 m × 0.3 m center opening.
+Create a 1.2 m wide walkway slab around the Equalization Tank (excluding the side facing Biological Tanks) and connect it to the Biological Tank walkway.
+Apply concrete hatch to all walkway slab areas according to the drawing scale.
+Apply concrete hatch inside the Blower Room and Electrical Panel Room.
+Change all tank walls beneath the walkway slabs, Blower Room, and Electrical Panel Room to hidden lines.
+Set the transparency of all hidden lines in the layout to 70%.
+Set the transparency of all concrete hatches to 60%.
+Apply solid hatch with 70% transparency to all remaining walls, excluding the Filtration Room, Blower Room, Electrical Panel Room, and walkway slab areas.
+TANK AREA CALCULATIONS
+Step 1 – Enter Design Inputs
+Provide:
+Plant Capacity (Q) in m³/day 
+Tank Height (H1) in m 
+Step 2 – Load Standard Design Data
+Use the predefined:
+Retention Hours table 
+MBR Details 
+SUBMERGED CERAMIC MBR TABLE
+NO. OF STACK
+4
+NO. OF TRAIN
+2
+NO. OF STACK/ TRAIN
+2
+RO Recovery = 97% 
+Screener Trench Size table 
+Screener Trench Size
+S.No
+Plant Capacity
+Width (m)
+Length (m)
+(Area m2)
+1
+Upto 2150 m3/day
+0.6
+4.5
+2.7
+2
+2150-4600
+0.8
+4.5
+3.6
+3
+4600-7000
+1.2
+4.5
+5.4
+4
+7000-9000
+1.5
+4.5
+6.75
+MBR Stack Dimensions 
+MBR STACKS DETAILS
+LENGTH (M)
+WIDTH (M)
+HEIGHT (M)
+MBR STACKS 
+0.75
+0.71
+            1.407
+MBR Free Space Requirements 
+MBR TANK AREA CALCULATION
+FREE SPACE FOR LEFT SIDE OF STACKS
+0.2
+M
+FREE SPACE FOR REIGHT SIDE OF STACKS
+0.2
+M
+FREE SPACE FOR TOP SIDE OF STACKS
+0.3
+M
+FREE SPACE FOR BOTTTOM SIDE OF STACKS
+0.3
+M
+INBETWEEN SPACE FOR TWO STACKS
+0.085
+m
+Step 3 – Determine Wall Thickness
+If Q ≤ 1000 m³/day → Wall Thickness = 0.3 m 
+If Q &gt; 1000 m³/day → Wall Thickness = 0.5 m 
+SECTION A – PRIMARY TREATMENT TANKS
+Step 4 – Calculate Process Flow (Q1)
+Q1=Q24
+Step 5 – Calculate Lifting Sump
+Retention = 4 hr 
+Height = 4 m 
+Q2=Q1×4A1=Q24
+Select Screener Trench Area from  (Screener Trench Size ) the standard table .
+Step 6 – Calculate Equalization Tank
+Retention = 24 hr
+Q3=Q1×24A2=Q3H1
+Step 7 – Calculate Distribution Tank
+Retention = 3 hr
+Q4=Q1×3A3=Q4H1
+Step 8 – Determine Biological Tank Quantity
+Q ≤ 500 → 1 Tank 
+Q &gt; 500 → 2 Tanks 
+Step 9 – Calculate Biological Tank Area
+Calculate flow
+Q5=Q1×48
+If one tank
+A4=Q5H1
+If two tanks
+Q5a=Q52
+Tank-1
+A4=Q5aH1
+Tank-2
+A5=A4
+Step 10 – Lamella Feed Tank
+Fixed Area
+A6=2×2=4m2
+Step 11 – Lamella Settler Tank
+Height
+H3=H1-1.5
+Flow
+Q6=Q1×6
+Area
+A7=Q6H3
+Step 12 – SRS Tank
+Fixed Area
+A8=2×6=12m2
+Step 13 – Sludge Thickener
+Height = 4.5 m
+Flow
+Q7=Q1×1
+Area
+A9=Q74.5
+Step 14 – Sludge Dewatering System
+Ask user to choose:
+Screw Press 
+Belt Press 
+If Screw Press
+A101=22m2
+If Belt Press
+A102=42m2
+Step 15 – DAF Tank
+Fixed Area
+A10a=2×5=10m2
+SECTION B – MBR &amp; RO SYSTEM
+Step 16 – Calculate RO/MBR Flow (Q8)
+Q8=Q20
+Step 17 – MBR Buffer Tank
+Retention = 1 hr
+Flow
+Q9=Q8×1
+Area
+A11=Q91.5
+Step 18 – Determine MBR Stack Layout
+Use:
+MBR Stack Length 
+MBR Stack Width 
+Free Spaces 
+Gap Between Stacks 
+Determine:
+Stack Rows 
+Stack Columns 
+Step 19 – Calculate MBR Tank Width
+W1=LeftSpace+StackLength×Columns+Gap×Columns-1+RightSpace
+Step 20 – Calculate MBR Tank Length
+L1=TopSpace+StackWidth×Rows+Gap×Rows-1+BottomSpace
+Step 21 – Calculate MBR Tank Area
+A12=W1×L1
+Step 22 – Determine MBR Tank Quantity
+Use No. of Train from the Submerged Ceramic MBR Table.
+Step 23 – MBR Backwash Tank
+Fixed Area
+A13=2×2=4m2
+Step 24 – MBR Drain Tank
+A14=A11+A12×TankQty+WallThickness×TankQty-1
+RO SECTION
+Step 25 – RO Feed Tank
+Flow
+Q10=Q8×6
+Area
+A15=Q10H1
+Step 26 – RO Permeate Flow
+Q11=Q×97%20
+Step 27 – RO Reject Flow
+Q12=Q-Q×97%20
+Step 28 – RO Permeate Tank
+Flow
+Q13=Q11×3
+Area
+A16=Q13H1
+Step 29 – RO Reject Tank
+Flow
+Q14=Q12×3
+Area
+A17=Q14H1
+Step 30 – CRS Lamella Settler
+Flow
+Q15=Q×10%20
+Height
+H3=H1-1.5
+Retention = 6 hr
+Q16=Q15×6
+Area
+A18=Q16H3
+Step 31 – RO Pump Room
+Fixed Area
+A19=4×6=24m2
+Step 32 – Chemical Bulk Storage Area
+Please use the project requirements to calculate the dimensions of the Chemical Bulk Storage Area (A17). If the requirements are not available, assume a width of 3–6 m and determine the length based on the available space.
+===== AI layout - STD ZLD Scheme.docx (2594 chars)
+Prompt: Create a clean 2D engineering layout (plan view) of a wastewater treatment plant (WWTP) using CAD-style line drawings with black outlines, white background, and blue equipment labels. 
+The layout should be rectangular and optimized for efficient process flow from left to right. 
+Arrange the following units approximately in this sequence: 
+Pre-treatment Section (Left Side) 
+Rotary Brush Screener at the top-left corner
+ Lifting Sump below the screener 
+DAF Tank -inside and Bottom Right corner of the lifting sump
+Large Equalization Tank occupying most of the lower-left area 
+Biological Treatment Section (Center) 
+Biological Tank II in the upper center 
+Biological Tank I directly below Biological Tank II 
+Distribution Tank positioned between Equalization Tank and left side centre of Biological Tanks - I &amp; II 
+Lamella Feed Tank located Right side centre of Biological Tanks - I &amp; II
+Clarification Section (Center Right)
+Large Lamella Settler Tank positioned vertically 
+CRS Lamella Settler Tank below the Lamella Settler 
+Screw Press System above the settler 
+SRS Tank below the Screw Press and above the Lamella Settler tank
+Biological Sludge Thickener beside the SRS Tank and above the Lamella Settler tank
+Filtration System (Right Side) 
+MBR Buffer Tank – Above the Acid Bulk storage Tank and Right side of the Lamella Settler tank
+MBR Backwash Tank - located inside and Right corner of the RO feed Tank 
+ MBR Unit I - 
+ MBR Unit II - 
+RO Feed Tank - above the MBR buffer Tank and Right side of the Lamella Settler tank
+RO Permeate Tank - above the RO Feed Tank and top-Right corner of the screw press
+RO Reject Tank - at the top-Right corner
+Chemical Storage Acid Bulk Storage Tank located in the bottom-right corner. RO pump Room - Right side of the RO Feed tank and intermediate between the MBR tank – I &amp; II and RO Permeate &amp; Reject Tank
+Drawing Requirements
+ Use thin CAD-style outlines. Draw each tank as a rectangle unless specified otherwise. Lamella Settler should show internal diagonal plates. Label every unit using engineering text centered inside each tank. 
+Maintain uniform spacing (1–2 m equivalent) between structures. 
+Keep all units aligned horizontally and vertically. Leave pathways around equipment for maintenance access. 
+Optimize the layout to minimize pipe routing. Show process flow from left to right.
+ Keep the overall drawing clean, symmetrical, and suitable for preliminary engineering (GA drawing). Use a monochrome CAD appearance with minimal colours except blue labels. 
+Output as a scalable vector-style engineering drawing.
+===== Create a 2D architectural.docx (4111 chars)
+Create a 2D architectural/engineering plan layout in NanoCAD for a Wastewater Treatment Plant (STP) based on the provided reference image.
+Drawing requirements
+Use Top View / Plan View.
+Use millimetres as drawing units.
+Create a clean rectangular site boundary approximately 7500 mm × 4300 mm.
+Use thin black/blue CAD lines for walls, tanks and equipment.
+Use separate layers for: 
+Site boundary
+Tank/wall outlines
+Equipment
+Pipes/channels
+Text labels
+Dimensions
+Keep all tanks aligned horizontally and vertically.
+Use double-line wall construction where appropriate.
+Add clear centered labels inside each treatment unit.
+Do not use 3D modelling; produce a professional 2D CAD plan.
+Arrangement from left to right
+1. Inlet section – upper left
+Add a narrow inlet channel at the extreme upper-left.
+Label it "Rotary Brush Screener".
+Below/adjacent to it create a rectangular "Lift Sump".
+Add a narrow vertical rectangular "DAF Tank" beside the Lift Sump.
+2. Main treatment tanks – left/centre
+Create a large rectangular tank on the left labelled "Equalization Tank".
+Immediately to its right create a smaller vertical rectangular unit labelled "Distribution Tank" .
+Above the central treatment area create a large rectangular tank labelled "Biological Tank-I ".
+Below/adjacent to it create another large rectangular tank labelled "Biological Tank-II".
+Add a narrow connecting/transfer tank between the biological tank and the settling section, labelled "Lamella Feed Tank".
+3. Screening and biological equipment – upper centre/right
+At the upper-right side of the biological tank, create a rectangular area labelled "Screw Press System".
+Below it add two small adjacent rectangular units labelled: 
+"SRS Tank"
+"Biological Sludge Thickener"
+4. Settling section – centre right
+Create a large vertical rectangular Lamella settling tank.
+Divide the tank visually using diagonal lines from the corners toward a small central square, representing a hopper/settling mechanism.
+Label it "Secondary Settler Tank".
+Directly below it add a smaller rectangular tank labelled "CRS lamella Settler Tank".
+5. Sludge and final-treatment section – right
+Create a large vertical rectangular tank labelled "MBR Buffer Tank".
+Below/adjacent to it create a rectangular "RO Feed Tank".
+Add a small narrow tank beside it labelled "MBR Backwash Tank" according to the reference.
+Create a rectangular "MBR Buffer Tank" in the lower-right middle area.
+Add two small narrow vertical rectangular units near the lower-right side and label them "MBR-I" and "MBR-II".
+Add a small vertical tank at the extreme upper-right labelled "RO Reject Tank".Add a large Horizontal Tank at the upper Left Corner and left side of the RO Reject Tank labelled "RO Permeate Tank".
+Add the tall rectangular RO Pump Room below the RO Reject Tank.
+6. Bottom-right area
+Add a large hatched rectangular area representing the Chemical Bulk Storage Area.
+Label it "Chemical Bulk Storage Area".
+Use diagonal hatch lines at approximately 45 degrees.
+CAD drafting details
+Maintain consistent wall thickness throughout the layout.
+Use orthogonal horizontal/vertical lines wherever possible.
+Use diagonal lines only for the secondary settling tank and hatching.
+Center all equipment names inside their respective tanks.
+Use a simple CAD technical font such as Arial/ISOCP.
+Make major tank labels approximately 2.5–3.5 mm text height.
+Make small equipment labels approximately 2–2.5 mm text height.
+Add a small title at the top-left: "STP LAYOUT".
+Add a thin outer red/blue site boundary similar to the reference drawing.
+Keep adequate spacing between tanks and walls.
+Ensure no text overlaps tank boundaries.
+Produce a neat, printable 2D wastewater treatment plant general arrangement drawing matching the proportions and relative positions of the reference image.
+Important
+The final NanoCAD drawing should visually resemble the supplied reference image: a rectangular STP layout with Equalization Tank on the left, Biological Tanks in the centre, Settler/Sludge equipment in the centre-right, MBBR/RO equipment on the right, and a Filter/Sludge Bed at the bottom-right.
+===== sheet Civil calculation 32x12
+['TANKS', 'CAPACITY m3/day', 'OPERATION HOURS', 'CAPACITY m3/day2', 'RETENTION TIME HRS', 'VOLUME M3', 'HEIGHT (M)', 'AREA (M2)', 'Length (m)', 'Width (m)', 'Wall Thickness']
+['SCREENER', 700, 0.96, 0.8, 1.2, 0.6, 2, 0.3]
+['LIFTING SUMP ', 700, 24, 30, 4, 120.96, 3.5, 36, 6, 6, 0.3]
+['EQUALIZATION TANK', 700, 24, 30, 24, 720, 8, 90, 6, 15, 0.3]
+['DISTRIBUTION TANK', 700, 24, 29.200000000000003, 3, 87.60000000000001, 8.5, 12, 3, 4, 0.3]
+['BIOLOGICAL TANK 1', 700, 24, 29.200000000000003, 24, 751.9, 8, 94, 9, 10.5, 0.3]
+['BIOLOGICAL TANK 2', 700, 24, 29.200000000000003, 24, 751.9, 8, 94, 9, 10.5, 0.3]
+['LAMELLA FEED TANK', 700, 24, 29.200000000000003, 0.5, 14.600000000000001, 6.5, 4, 2, 2, 0.3]
+['LAMELLA SETTLER TANK', 700, 24, 29.200000000000003, 7, 204.40000000000003, 6.5, 32, 4, 8, 0.3]
+['SRS TANK', 700, 24, 29.200000000000003, 1, 29.200000000000003, 8, 4, 2, 2, 0.3]
+['BIOLOGICAL SLUGE THICKENER', 700, 24, 29.200000000000003, 1.5, 43.800000000000004, 6.5, 8, 2, 4, 0.3]
+['MBR BUFFER TANK', 700, 20, 35, 0.5, 17.5, 1.5, 12, 5.3, 2.3000000000000003, 0.3]
+['TANKS', ' No of skid', 'Row ', 'column', 'Length (m)', 'Width (m)', 'HEIGHT (M)', 'AREA (M2)', 'VOLUME M3', 'Wall Thickness']
+['MBR TANK 1', 2, 1, 2, 1, 1.77, 3.7, 1.77, 6.549, 0.3]
+['MBR TANK 2', 2, 1, 2, 1, 1.77, 3.7, 1.77, 6.549, 0.3]
+['MBR DRAIN', 2.3000000000000003, 7.3, 0.7, 16.790000000000003, 11.753000000000002, 0.3]
+['MBR BACKWASH TANK', 2, 2, 6.5, 4, 26, 0.3]
+['Equipment', 'Length (m)', 'Width (m)', 'AREA (M2)']
+['SCREW PRESS AREA', 5.3, 3.39, 17.967]
+['BULK STORAGE TANK AREA', 5.77, 4, 23.08]
+['FILTRATION PUMP ROOM', 15.23, 4.35, 66.2505]
+['TANKS', 'CAPACITY m3/day', 'OPERATION HOURS', 'CAPACITY m3/day2', 'RETENTION TIME HRS', 'VOLUME M3', 'HEIGHT (M)', 'AREA (M2)', 'Length (m)', 'Width (m)', 'Wall Thickness', 'Recovery']
+['RO FEED TANK', 700, 20, 35, 6, 236, 8, 30, 4.109589041095891, 7.3, 0.3, 94]
+['RO PERMEATE TANK', 658, 20, 32.9, 6, 222.59999999999997, 8, 28, 7, 4, 0.3]
+['RO REJECT TANK', 42, 20, 2.1, 12, 25.200000000000003, 8, 4, 2, 2, 0.3]
+['CRS LAMELLA SETTLER TANK', 70, 20, 3.5, 6, 21, 6.5, 4, 2, 2, 0.3]

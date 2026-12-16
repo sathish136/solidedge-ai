@@ -1,0 +1,52 @@
+{
+  "code": "UF",
+  "title": "Ultrafiltration system",
+  "trains": [
+    {
+      "title": "UF system",
+      "from": "Clarified / raw water",
+      "to": "To RO / service",
+      "steps": [
+        {
+          "id": "RWT",
+          "unit": "raw_tank",
+          "name": "UF feed tank"
+        },
+        {
+          "id": "FP",
+          "unit": "feed_pump",
+          "name": "UF feed pumps"
+        },
+        {
+          "id": "STR",
+          "unit": "auto_strainer"
+        },
+        {
+          "id": "UF",
+          "unit": "uf",
+          "dosing": [
+            "Coagulant"
+          ]
+        },
+        {
+          "id": "UFT",
+          "unit": "treated_tank",
+          "name": "UF permeate tank"
+        },
+        {
+          "id": "BWP",
+          "unit": "transfer_pump",
+          "name": "Backwash / CEB pumps",
+          "dosing": [
+            "NaOCl (CEB)",
+            "HCl (CEB)",
+            "NaOH (CEB)"
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Backwash / CEB pumps draw from the UF permeate tank and return to the UF skid in reverse; return line not drawn."
+  ]
+}

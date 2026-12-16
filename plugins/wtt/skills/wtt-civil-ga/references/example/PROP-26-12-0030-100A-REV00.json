@@ -1,0 +1,1080 @@
+{
+  "H1": 8,
+  "Q": 2400,
+  "Q1": 100,
+  "Q8": 120,
+  "_Hb_nat": 32.123,
+  "_Hb_search": true,
+  "bio_blowers": {
+    "duty": 5,
+    "qty": 6,
+    "standby": 1
+  },
+  "bio_hours": 48,
+  "block": {
+    "W": 75.48,
+    "H": 25.73,
+    "wall": 0.5,
+    "cols": [
+      17.53,
+      8.09,
+      24.76,
+      10.61,
+      5.0,
+      6
+    ]
+  },
+  "cip_skids": 2,
+  "cooling_towers": [
+    {
+      "cap": 1500,
+      "qty": 2
+    }
+  ],
+  "flow_verified": {
+    "at": "2026-12-09 09:47",
+    "by": "GOPIKRISHNAN K",
+    "edited": false
+  },
+  "no_stair": false,
+  "notes_extra": [
+    "Lifting sump cell 17.53 x 7.12 m includes the DAF tank and screener standing in it; sump water area 96.9 m2 x 4.0 m SWD = 388 m3"
+  ],
+  "options": {
+    "bio_orient": "auto",
+    "blower_room": true,
+    "country": "",
+    "dewatering": "screw",
+    "dt_orient": "across",
+    "eqt_shape": "rect",
+    "equipment": "yes",
+    "fill_open": "yes",
+    "inlet_group": "auto",
+    "inlet_order": "auto",
+    "lam_placement": "",
+    "layout": "standard",
+    "mbr_ro_layout": "",
+    "rev": "",
+    "ro_arrangement": "auto",
+    "ro_reject": "auto",
+    "room_area": 0,
+    "service_w": 0,
+    "underground": false
+  },
+  "overlays": [
+    {
+      "kind": "room",
+      "name": "Blower Room",
+      "x": 36.761217072205326,
+      "y": 6.6175000000000015,
+      "w": 5.46,
+      "h": 16.345
+    },
+    {
+      "kind": "room",
+      "name": "Electrical Panel Room",
+      "x": 36.761217072205326,
+      "y": 2.772500000000001,
+      "w": 5.46,
+      "h": 3.845
+    },
+    {
+      "kind": "slab",
+      "name": "Blower room side slab",
+      "x": 35.561217072205324,
+      "y": 2.772500000000001,
+      "w": 1.2,
+      "h": 20.189999999999998
+    },
+    {
+      "kind": "slab",
+      "name": "Blower room side slab",
+      "x": 42.22121707220532,
+      "y": 2.772500000000001,
+      "w": 1.2,
+      "h": 20.189999999999998
+    },
+    {
+      "kind": "walk",
+      "name": "walkway",
+      "x": 27.112426067460117,
+      "y": -0.7,
+      "w": 24.757582009490406,
+      "h": 1.2
+    },
+    {
+      "kind": "walk",
+      "name": "walkway",
+      "x": 27.112426067460117,
+      "y": 25.235,
+      "w": 24.757582009490406,
+      "h": 1.2
+    },
+    {
+      "kind": "room",
+      "name": "Filtration Room (over RO tanks + pump room)",
+      "x": 52.37,
+      "y": 0.5,
+      "w": 16.110999999999997,
+      "h": 14.25
+    },
+    {
+      "kind": "slab",
+      "name": "MBR pump room slab (MBR access)",
+      "x": 62.981,
+      "y": 15.25,
+      "w": 6.0,
+      "h": 10.485
+    },
+    {
+      "kind": "ct",
+      "name": "Cooling Tower",
+      "x": 21.35,
+      "y": 10.697,
+      "w": 2.44,
+      "h": 4.34,
+      "n": 2,
+      "vert": true,
+      "A": 1.84,
+      "B": 1.72,
+      "P": 0.3,
+      "brick": false,
+      "qty": 2
+    }
+  ],
+  "plant_kind": "ETP",
+  "proposal": {
+    "country": "",
+    "customer": "ASWAD GROUP-2400KLD MBR(K)",
+    "flow_m3d": 2400,
+    "id": "PROP-26-12-0030",
+    "plant_type": "Effluent Treatment Plant",
+    "project": "1301",
+    "revision": "Rev 0"
+  },
+  "pumps": [
+    {
+      "code": 100,
+      "desc": "SUBMERSIBLE PUMP",
+      "duty": 2,
+      "model": "150 m3/hr @ 1.05 bar, 4 kW",
+      "qty": 3,
+      "set": "SUBMERSIBLE PUMP - SET",
+      "standby": 1,
+      "system": "LIFTING SUMP"
+    },
+    {
+      "code": 100,
+      "desc": "SUBMERSIBLE PUMP",
+      "duty": 2,
+      "model": "100 m3/hr @ 1.3 bar, 3 kW",
+      "qty": 3,
+      "set": "SUBMERSIBLE PUMP - SET",
+      "standby": 1,
+      "system": "NEUTRALIZATION SYSTEM"
+    },
+    {
+      "code": 1400,
+      "desc": "BUBBLE GENERATION PUMP",
+      "duty": 1,
+      "model": "30 m3/hr @ 4 bar, 18.5 kW",
+      "qty": 2,
+      "set": "DAF RECIRCULATION SYSTEM",
+      "standby": 1,
+      "system": "DAF (DISSOLVED AIR FLOTATION)"
+    },
+    {
+      "code": 1400,
+      "desc": "SURFACEMOUNT PUMP",
+      "duty": 1,
+      "model": "15 m3/hr @ 1.5 bar, 3 kW",
+      "qty": 2,
+      "set": "DAF SLUDGE TRANSFER SYSTEM",
+      "standby": 1,
+      "system": "DAF (DISSOLVED AIR FLOTATION)"
+    },
+    {
+      "code": 1000,
+      "desc": "DEWATERINGFEED PUMP",
+      "duty": 1,
+      "model": "3D/I40-125/2.2",
+      "qty": 2,
+      "set": "DEWATERING SYSTEM PIPING-SET",
+      "standby": 1,
+      "system": "SCREW PRESS"
+    },
+    {
+      "code": 900,
+      "desc": "MBR PERMEATE PUMP",
+      "duty": 2,
+      "model": "3D/I 65-125/4.0",
+      "qty": 3,
+      "set": "MBR TANK-HOLLOW FIBER",
+      "standby": 1,
+      "system": "HOLLOW FIBER MBR"
+    },
+    {
+      "code": 900,
+      "desc": "MBR B/W PUMP",
+      "duty": 1,
+      "model": "103.1 m3/hr @ 2 bar, 9.2 kW",
+      "qty": 2,
+      "set": "MBR B/W SET",
+      "standby": 1,
+      "system": "HOLLOW FIBER MBR"
+    },
+    {
+      "code": 900,
+      "desc": "MBR RECIRCULATION PUMP",
+      "duty": 5,
+      "model": "3D/I 65-125/4.0",
+      "qty": 6,
+      "set": "MBR RECIRCULATION SET",
+      "standby": 1,
+      "system": "HOLLOW FIBER MBR"
+    }
+  ],
+  "recovery": 0.965,
+  "retention": [
+    "Lifting sump 4 h",
+    "Equalization 24 h",
+    "Denitrification 16 h",
+    "Biological 48 h",
+    "Sludge thickener 1 h",
+    "MBR buffer 1 h",
+    "RO feed 6 h",
+    "RO permeate 3 h",
+    "RO reject 3 h",
+    "CRS lamella 6 h"
+  ],
+  "scheme": "WTT standard block",
+  "scheme_id": "block",
+  "site": null,
+  "systems": [
+    "ROTARY BRUSH SCREENER",
+    "LIFTING SUMP",
+    "DAF (DISSOLVED AIR FLOTATION)",
+    "EQUALIZATION SYSTEM",
+    "NEUTRALIZATION SYSTEM",
+    "COOLING TOWER",
+    "DE-NITRIFICATION SYSTEM",
+    "BIOLOGICAL OXIDATION SYSTEM",
+    "SLUDGE THICKENER",
+    "SCREW PRESS",
+    "MBR - HOLLOW FIBER",
+    "DEGASSER SYSTEM",
+    "REVERSE OSMOSIS"
+  ],
+  "units": [
+    {
+      "H": 1.5,
+      "L": 4.5,
+      "W": 0.8,
+      "area": 3.6,
+      "civil": "RCC screen channel",
+      "hrs": null,
+      "hrs_src": "",
+      "key": "screener",
+      "kind": "channel",
+      "name": "Rotary Brush Screener",
+      "no": 1,
+      "note": "trench 0.8 x 4.5 m",
+      "q_h": null,
+      "qty": 1,
+      "sno": "01",
+      "snos": [
+        "01"
+      ],
+      "vol": 5.4,
+      "rects": [
+        {
+          "x": 0.5,
+          "y": 24.435,
+          "w": 4.5,
+          "h": 0.8
+        }
+      ],
+      "_calc": [
+        4.5,
+        0.8,
+        3.6
+      ],
+      "_drawn": [
+        4.5,
+        0.8,
+        3.6
+      ]
+    },
+    {
+      "H": 4,
+      "L": 17.527,
+      "W": 7.118,
+      "area": 100,
+      "civil": "RCC tank",
+      "hrs": 4,
+      "hrs_src": "",
+      "key": "lift",
+      "kind": "tank",
+      "name": "Lifting Sump",
+      "no": 2,
+      "note": "4 h @ 4 m",
+      "q_h": 100,
+      "qty": 1,
+      "ret_name": "Lifting sump",
+      "sno": "02",
+      "snos": [
+        "02"
+      ],
+      "vol": 400,
+      "rects": [
+        {
+          "x": 0.5,
+          "y": 18.117,
+          "w": 17.527,
+          "h": 7.118,
+          "notches": {
+            "tl": [
+              5.0,
+              1.3
+            ]
+          },
+          "lab": [
+            5.1,
+            22.017,
+            12.927,
+            1.918
+          ]
+        }
+      ],
+      "_calc": [
+        12.25,
+        8.16,
+        100
+      ],
+      "_drawn": [
+        17.527,
+        7.118,
+        100
+      ]
+    },
+    {
+      "H": 3,
+      "L": 7.0,
+      "W": 2.0,
+      "access": [
+        9.127,
+        18.117,
+        18.027,
+        22.017
+      ],
+      "area": 14,
+      "civil": "nested in the lifting sump",
+      "hrs": null,
+      "hrs_src": "",
+      "key": "daf",
+      "kind": "unit",
+      "lying": true,
+      "name": "DAF Tank",
+      "no": 3,
+      "note": "7 x 2 m; lying across the lifting sump (rotated to suit the sump's area)",
+      "q_h": null,
+      "qty": 1,
+      "sno": "03",
+      "snos": [
+        "03"
+      ],
+      "vol": null,
+      "rects": [
+        {
+          "x": 10.627,
+          "y": 18.117,
+          "w": 7.4,
+          "h": 2.4
+        }
+      ],
+      "nested": "lift",
+      "_calc": [
+        7,
+        2,
+        14
+      ],
+      "_drawn": [
+        7.0,
+        2.0,
+        14
+      ]
+    },
+    {
+      "H": 8,
+      "L": 17.527,
+      "W": 17.117,
+      "area": 300,
+      "civil": "RCC tank",
+      "hrs": 24,
+      "hrs_src": "costing tool",
+      "key": "eqt",
+      "kind": "tank",
+      "name": "Equalization Tank",
+      "no": 4,
+      "note": "24 h @ 8 m (costing tool)",
+      "q_h": 100,
+      "qty": 1,
+      "ret_name": "Equalization",
+      "sno": "04",
+      "snos": [
+        "04"
+      ],
+      "vol": 2400,
+      "rects": [
+        {
+          "x": 0.5,
+          "y": 0.5,
+          "w": 17.527,
+          "h": 17.117
+        }
+      ],
+      "_calc": [
+        21.21,
+        14.14,
+        300
+      ],
+      "_drawn": [
+        17.527,
+        17.117,
+        300
+      ]
+    },
+    {
+      "H": 8,
+      "L": 8.086,
+      "W": 24.735,
+      "area": 200,
+      "civil": "RCC tank",
+      "hrs": 16,
+      "hrs_src": "",
+      "key": "anox",
+      "kind": "tank",
+      "name": "Denitrification Tank",
+      "no": 5,
+      "note": "16 h @ 8 m (ETP standard)",
+      "q_h": 100,
+      "qty": 1,
+      "ret_name": "Denitrification",
+      "sno": "05",
+      "snos": [
+        "05"
+      ],
+      "vol": 1600,
+      "rects": [
+        {
+          "x": 18.527,
+          "y": 0.5,
+          "w": 8.086,
+          "h": 24.735,
+          "ct_open": [
+            22.57,
+            12.867
+          ],
+          "lab": [
+            18.527,
+            15.088,
+            8.086,
+            10.147
+          ]
+        }
+      ],
+      "_calc": [
+        17.32,
+        11.55,
+        200
+      ],
+      "_drawn": [
+        8.086,
+        24.735,
+        200
+      ]
+    },
+    {
+      "H": 8,
+      "L": 24.758,
+      "W": 12.117,
+      "area": 300,
+      "civil": "RCC tank",
+      "hrs": 48,
+      "hrs_src": "costing tool",
+      "key": "bio",
+      "kind": "tank",
+      "name": "Biological Tank",
+      "no": 6,
+      "note": "4800 m3 total, 48 h (costing tool), 2 tank(s)",
+      "q_h": 50,
+      "qty": 2,
+      "ret_name": "Biological",
+      "sno": "06",
+      "snos": [
+        "06a",
+        "06b"
+      ],
+      "vol": 4800,
+      "rects": [
+        {
+          "x": 27.112,
+          "y": 13.117,
+          "w": 24.758,
+          "h": 12.117,
+          "nm": "Biological Tank - II",
+          "lab": [
+            27.112,
+            13.117,
+            8.249,
+            12.117
+          ]
+        },
+        {
+          "x": 27.112,
+          "y": 0.5,
+          "w": 24.758,
+          "h": 12.117,
+          "nm": "Biological Tank - I",
+          "lab": [
+            27.112,
+            0.5,
+            8.249,
+            12.117
+          ]
+        }
+      ],
+      "_calc": [
+        21.21,
+        14.14,
+        300
+      ],
+      "_drawn": [
+        24.758,
+        12.117,
+        300
+      ]
+    },
+    {
+      "H": 4.5,
+      "L": 6,
+      "W": 3.7,
+      "area": 22.2,
+      "civil": "RCC tank",
+      "hrs": 1,
+      "hrs_src": "",
+      "key": "thick",
+      "kind": "hopper",
+      "name": "Biological Sludge Thickener",
+      "no": 7,
+      "note": "1 h @ 4.5 m",
+      "q_h": 100,
+      "qty": 1,
+      "ret_name": "Sludge thickener",
+      "sno": "07",
+      "snos": [
+        "07"
+      ],
+      "vol": 100,
+      "rects": [
+        {
+          "x": 68.981,
+          "y": 19.185,
+          "w": 6,
+          "h": 3.7
+        }
+      ],
+      "_calc": [
+        5.77,
+        3.85,
+        22.2
+      ],
+      "_drawn": [
+        6,
+        3.7,
+        22.2
+      ]
+    },
+    {
+      "H": 0,
+      "L": 6,
+      "W": 5.676,
+      "area": 22,
+      "civil": "RCC platform, filtrate drain",
+      "hrs": null,
+      "hrs_src": "",
+      "key": "dew",
+      "kind": "area",
+      "name": "Screw Press Area",
+      "no": 8,
+      "note": "",
+      "q_h": null,
+      "qty": 1,
+      "sno": "08",
+      "snos": [
+        "08"
+      ],
+      "vol": null,
+      "rects": [
+        {
+          "x": 68.981,
+          "y": 13.009,
+          "w": 6,
+          "h": 5.676,
+          "lab": [
+            68.981,
+            17.685000000000002,
+            6,
+            0.95
+          ]
+        }
+      ],
+      "_calc": [
+        5.5,
+        4,
+        22
+      ],
+      "_drawn": [
+        6,
+        5.676,
+        22
+      ]
+    },
+    {
+      "H": 1.5,
+      "L": 10.611,
+      "W": 9.985,
+      "area": 80,
+      "civil": "RCC tank",
+      "hrs": 1,
+      "hrs_src": "",
+      "key": "mbrbuf",
+      "kind": "tank",
+      "name": "MBR Buffer Tank",
+      "no": 9,
+      "note": "1 h @ 1.5 m",
+      "q_h": 120,
+      "qty": 1,
+      "ret_name": "MBR buffer",
+      "sno": "09",
+      "snos": [
+        "09"
+      ],
+      "vol": 120,
+      "rects": [
+        {
+          "x": 52.37,
+          "y": 15.25,
+          "w": 10.611,
+          "h": 9.985,
+          "notches": {
+            "br": [
+              4.99,
+              5.2
+            ]
+          },
+          "lab": [
+            52.37,
+            15.25,
+            5.621,
+            9.985
+          ]
+        }
+      ],
+      "_calc": [
+        10.95,
+        7.3,
+        80
+      ],
+      "_drawn": [
+        10.611,
+        9.985,
+        80
+      ]
+    },
+    {
+      "H": 3.71,
+      "L": 4.49,
+      "W": 2.1,
+      "area": 9.4,
+      "civil": "RCC tank",
+      "hrs": null,
+      "hrs_src": "",
+      "key": "mbr",
+      "kind": "tank",
+      "name": "MBR Tank",
+      "no": 10,
+      "note": "17 ceramic stacks, 9/tank (5 x 2)",
+      "q_h": null,
+      "qty": 2,
+      "sno": "10",
+      "snos": [
+        "10a",
+        "10b"
+      ],
+      "stacks": {
+        "L": 0.75,
+        "W": 0.71,
+        "across": 2.105,
+        "along": 4.49,
+        "cols": 5,
+        "free_lr": 0.2,
+        "free_tb": 0.3,
+        "gap": 0.085,
+        "n": 9,
+        "rows": 2
+      },
+      "vol": 69.9,
+      "rects": [
+        {
+          "x": 58.491,
+          "y": 17.85,
+          "w": 4.49,
+          "h": 2.1,
+          "nm": "MBR Tank - I",
+          "short": "MBR-I"
+        },
+        {
+          "x": 58.491,
+          "y": 15.25,
+          "w": 4.49,
+          "h": 2.1,
+          "nm": "MBR Tank - II",
+          "short": "MBR-II"
+        }
+      ],
+      "_calc": [
+        4.49,
+        2.1,
+        9.4
+      ],
+      "_drawn": [
+        4.49,
+        2.1,
+        9.4
+      ]
+    },
+    {
+      "H": 8,
+      "L": 2,
+      "W": 2,
+      "area": 4,
+      "civil": "RCC tank",
+      "hrs": null,
+      "hrs_src": "",
+      "key": "bw",
+      "kind": "tank",
+      "name": "MBR Backwash Tank",
+      "no": 11,
+      "note": "",
+      "q_h": null,
+      "qty": 1,
+      "sno": "11",
+      "snos": [
+        "11"
+      ],
+      "vol": 32,
+      "rects": [
+        {
+          "x": 60.981,
+          "y": 12.75,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "_calc": [
+        2,
+        2,
+        4
+      ],
+      "_drawn": [
+        2,
+        2,
+        4
+      ]
+    },
+    {
+      "H": 8,
+      "L": 10.611,
+      "W": 9.071,
+      "area": 90,
+      "civil": "RCC tank",
+      "hrs": 6,
+      "hrs_src": "",
+      "key": "rofeed",
+      "kind": "tank",
+      "name": "RO Feed Tank",
+      "no": 12,
+      "note": "6 h",
+      "q_h": 120,
+      "qty": 1,
+      "ret_name": "RO feed",
+      "sno": "12",
+      "snos": [
+        "12"
+      ],
+      "vol": 720,
+      "rects": [
+        {
+          "x": 52.37,
+          "y": 5.679,
+          "w": 10.611,
+          "h": 9.071,
+          "notches": {
+            "tr": [
+              2.5,
+              2.5
+            ]
+          },
+          "lab": [
+            52.57,
+            10.279,
+            7.011000000000003,
+            4.371
+          ]
+        }
+      ],
+      "_calc": [
+        11.62,
+        7.75,
+        90
+      ],
+      "_drawn": [
+        10.611,
+        9.071,
+        90
+      ]
+    },
+    {
+      "H": 8,
+      "L": 10.611,
+      "W": 4.679,
+      "area": 43.4,
+      "civil": "RCC tank",
+      "hrs": 3,
+      "hrs_src": "",
+      "key": "roperm",
+      "kind": "tank",
+      "name": "RO Permeate Tank",
+      "no": 13,
+      "note": "3 h @ 96 % recovery",
+      "q_h": 115.8,
+      "qty": 1,
+      "ret_name": "RO permeate",
+      "sno": "13",
+      "snos": [
+        "13"
+      ],
+      "vol": 347.4,
+      "rects": [
+        {
+          "x": 52.37,
+          "y": 0.5,
+          "w": 10.611,
+          "h": 4.679,
+          "notches": {
+            "br": [
+              2.5,
+              2.5
+            ]
+          },
+          "lab": [
+            57.239999999999995,
+            3.1,
+            5.640999999999998,
+            1.999
+          ]
+        }
+      ],
+      "_calc": [
+        8.07,
+        5.38,
+        43.4
+      ],
+      "_drawn": [
+        10.611,
+        4.679,
+        43.4
+      ]
+    },
+    {
+      "H": 8,
+      "L": 2.0,
+      "W": 2.0,
+      "area": 4,
+      "civil": "RCC tank",
+      "hrs": 3,
+      "hrs_src": "",
+      "key": "rorej",
+      "kind": "tank",
+      "name": "RO Reject Tank",
+      "no": 14,
+      "note": "3 h",
+      "q_h": 4.2,
+      "qty": 1,
+      "ret_name": "RO reject",
+      "sno": "14",
+      "snos": [
+        "14"
+      ],
+      "vol": 32,
+      "rects": [
+        {
+          "x": 60.981,
+          "y": 0.5,
+          "w": 2.0,
+          "h": 2.0
+        }
+      ],
+      "_calc": [
+        2.45,
+        1.63,
+        4
+      ],
+      "_drawn": [
+        2.0,
+        2.0,
+        4
+      ]
+    },
+    {
+      "H": 6.5,
+      "L": 6,
+      "W": 1.85,
+      "area": 11.1,
+      "civil": "RCC tank",
+      "hrs": 6,
+      "hrs_src": "",
+      "key": "crs",
+      "kind": "hopper",
+      "name": "CRS Lamella Settler Tank",
+      "no": 15,
+      "note": "10 % x 6 h",
+      "q_h": 12,
+      "qty": 1,
+      "ret_name": "CRS lamella",
+      "sno": "15",
+      "snos": [
+        "15"
+      ],
+      "vol": 72,
+      "rects": [
+        {
+          "x": 68.981,
+          "y": 23.385,
+          "w": 6,
+          "h": 1.85
+        }
+      ],
+      "_calc": [
+        4.08,
+        2.72,
+        11.1
+      ],
+      "_drawn": [
+        6,
+        1.85,
+        11.1
+      ]
+    },
+    {
+      "H": 0,
+      "L": 5.0,
+      "W": 24.735,
+      "area": 24,
+      "civil": "RCC floor, PCC pump pads",
+      "hrs": null,
+      "hrs_src": "",
+      "key": "pump",
+      "kind": "room",
+      "name": "MBR / RO Pump Room",
+      "no": 16,
+      "note": "",
+      "q_h": null,
+      "qty": 1,
+      "sno": "16",
+      "snos": [
+        "16"
+      ],
+      "vol": null,
+      "rects": [
+        {
+          "x": 63.481,
+          "y": 0.5,
+          "w": 5.0,
+          "h": 24.735,
+          "lab": [
+            63.481,
+            23.035,
+            5.0,
+            2.2
+          ]
+        }
+      ],
+      "_calc": [
+        4,
+        6,
+        24
+      ],
+      "_drawn": [
+        5.0,
+        24.735,
+        24
+      ]
+    },
+    {
+      "H": 0,
+      "L": 6,
+      "W": 12.009,
+      "area": 60,
+      "civil": "RCC floor, acid-proof bund (concrete hatch)",
+      "hrs": null,
+      "hrs_src": "",
+      "key": "bulk",
+      "kind": "area",
+      "name": "Chemical Bulk Storage Area",
+      "no": 17,
+      "note": "6 x 10 m",
+      "q_h": null,
+      "qty": 1,
+      "sno": "17",
+      "snos": [
+        "17"
+      ],
+      "tgt": [
+        6,
+        10
+      ],
+      "vol": null,
+      "rects": [
+        {
+          "x": 68.981,
+          "y": 0.5,
+          "w": 6,
+          "h": 12.009,
+          "lab": [
+            68.981,
+            10.309000000000001,
+            6,
+            2.2
+          ]
+        }
+      ],
+      "_calc": [
+        10,
+        6,
+        60
+      ],
+      "_drawn": [
+        6,
+        12.009,
+        60
+      ]
+    }
+  ],
+  "wall": 0.5,
+  "_pre": {
+    "clarifier": null,
+    "dropped": []
+  }
+}

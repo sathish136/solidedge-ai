@@ -1,0 +1,15 @@
+interface:
+  display_name: Solid Edge XpresRoute Automation
+  short_description: Automate 3D sketches, pipe routes and fitting mates
+  default_prompt: 'Use $st-piping-skill for Solid Edge 2026 RO skid piping:
+    create a 3D sketch, build the piping route, and insert fittings using assembly
+    mates.'
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

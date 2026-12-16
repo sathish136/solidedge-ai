@@ -1,0 +1,40 @@
+{
+  "code": "SOFTENER",
+  "title": "Softening plant",
+  "trains": [
+    {
+      "title": "Softening",
+      "from": "Raw water",
+      "to": "Soft water to service",
+      "steps": [
+        {
+          "id": "RWT",
+          "unit": "raw_tank"
+        },
+        {
+          "id": "FP",
+          "unit": "feed_pump"
+        },
+        {
+          "id": "PSF",
+          "unit": "psf"
+        },
+        {
+          "id": "SOF",
+          "unit": "softener",
+          "dosing": [
+            "Brine (regeneration)"
+          ]
+        },
+        {
+          "id": "SWT",
+          "unit": "treated_tank",
+          "name": "Soft water tank"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Brine is used for regeneration only; brine measuring tank and ejector shown as a dosing set."
+  ]
+}

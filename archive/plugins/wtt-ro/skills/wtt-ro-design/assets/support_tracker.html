@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Studio Support Tracker</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* one page: header band, 3-week timeline, daily schedule strip, 18-day x 6-session attendance grid with per-team summary, mark panel */
+:root {
+  --bg: #f4f6f9; --panel: #ffffff; --fg: #15213a; --muted: #5d6b85; --line: #d6dce7;
+  --navy: #0d2b4e; --navy-fg: #ffffff; --accent: #ff6a00; --accent-fg: #ffffff;
+  --present: #1b8a5a; --present-bg: #dff4ea; --absent: #c62828; --absent-bg: #fbe3e3; --holiday: #7a8599; --holiday-bg: #e9edf3;
+  --week: #eef2f8;
+  --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif; --mono: "JetBrains Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.4; }
+.wrap { max-width: 1480px; margin: 0 auto; padding: 0 16px 32px; }
+header.band { background: var(--navy); color: var(--navy-fg); margin-bottom: 18px; border-bottom: 3px solid var(--accent); }
+header .in { max-width: 1480px; margin: 0 auto; padding: 18px 16px 16px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-end; justify-content: space-between; }
+header h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: .01em; }
+header h1 small { display: block; font-size: 13px; font-weight: 400; opacity: .8; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px; }
+header .mandate { font-size: 14px; opacity: .9; max-width: 52ch; margin-top: 4px; }
+.kpis { display: flex; flex-wrap: wrap; gap: 10px; }
+.kpi { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 8px; padding: 8px 14px; min-width: 110px; }
+.kpi b { display: block; font-family: var(--mono); font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kpi span { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; opacity: .8; }
+h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 18px 0 8px; font-weight: 700; }
+.timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.tl { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; position: relative; overflow: hidden; }
+.tl .bar { position: absolute; left: 0; top: 0; bottom: 0; background: var(--week); z-index: 0; }
+.tl > * { position: relative; }
+.tl b { display: block; font-size: 14px; }
+.tl span { font-size: 12px; color: var(--muted); font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.sched { display: flex; flex-wrap: wrap; gap: 6px; }
+.slot { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; padding: 6px 10px; min-width: 150px; flex: 1; }
+.slot b { font-family: var(--mono); font-size: 13px; font-weight: 600; display: block; color: var(--muted); }
+.slot span { font-weight: 600; }
+.gridwrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 1100px; font-size: 13px; }
+th, td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 0; text-align: center; }
+thead th { background: var(--week); font-weight: 600; padding: 6px 4px; font-size: 12px; }
+thead th.wk { letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-size: 11px; }
+thead th.day { font-family: var(--mono); font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.15; }
+thead th.day small { display: block; font-size: 10px; color: var(--muted); font-family: var(--sans); }
+th.team { text-align: left; padding: 8px 12px; background: var(--panel); position: sticky; left: 0; z-index: 2; min-width: 170px; }
+th.team b { display: block; font-size: 14px; }
+th.team span { color: var(--muted); font-family: var(--mono); font-size: 12px; }
+td.cell { height: 44px; min-width: 46px; cursor: pointer; position: relative; }
+td.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
+td.cell.sel { outline: 3px solid var(--accent); outline-offset: -3px; }
+td.cell.P { background: var(--present-bg); color: var(--present); } td.cell.A { background: var(--absent-bg); color: var(--absent); } td.cell.H { background: var(--holiday-bg); color: var(--holiday); }
+td.cell .m { font-family: var(--mono); font-weight: 600; font-size: 15px; }
+td.cell .n { position: absolute; right: 3px; bottom: 2px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.today { box-shadow: inset 0 3px 0 var(--accent); }
+td.sum { padding: 6px 10px; text-align: left; min-width: 220px; background: var(--panel); }
+.sum .att { display: flex; gap: 10px; font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+.sum .att i { font-style: normal; } .sum .att .p { color: var(--present); } .sum .att .a { color: var(--absent); }
+.prog { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.prog .track { flex: 1; height: 8px; background: var(--week); border-radius: 4px; overflow: hidden; }
+.prog .fill { height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+.prog input { width: 56px; font: 600 12px var(--mono); padding: 3px 4px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--fg); text-align: right; }
+.prog small { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: start; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-top: 14px; }
+.panel[hidden] { display: none; }
+.panel .sel-title { font-weight: 700; font-size: 16px; }
+.panel .sel-sub { color: var(--muted); font-size: 13px; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+button { font: 600 13px var(--sans); padding: 8px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; }
+button:focus-visible, input:focus-visible, td.cell:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+button.P { border-color: var(--present); color: var(--present); } button.A { border-color: var(--absent); color: var(--absent); } button.H { border-color: var(--holiday); color: var(--holiday); }
+button.on.P { background: var(--present); color: #fff; } button.on.A { background: var(--absent); color: #fff; } button.on.H { background: var(--holiday); color: #fff; }
+button.save { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.note { width: 100%; margin-top: 8px; font: 14px var(--sans); padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+.row2 { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 10px; margin-top: 8px; }
+.row2 label { font-size: 12px; color: var(--muted); font-weight: 600; }
+.row2 .note { margin-top: 4px; }
+.times { display: flex; align-items: center; gap: 6px; } .times input { width: auto; flex: 1; font-family: var(--mono); } .times i { font-style: normal; color: var(--muted); }
+td.cell { height: 52px; }
+td.cell .t { display: block; font-family: var(--mono); font-size: 9.5px; color: var(--muted); line-height: 1.1; }
+td.cell .w { display: block; font-size: 10px; color: var(--muted); line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60px; margin: 0 auto; }
+table.log { min-width: 900px; } table.log th, table.log td { text-align: left; padding: 5px 8px; vertical-align: top; }
+table.log td.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.log td.st { font-family: var(--mono); font-weight: 600; } table.log td.st.P { color: var(--present); } table.log td.st.A { color: var(--absent); } table.log td.st.H { color: var(--holiday); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 8px; align-items: center; }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; }
+.status { font-size: 12px; color: var(--muted); text-transform: none; letter-spacing: 0; font-weight: 400; margin-left: 8px; }
+.status.err { color: var(--absent); }
+.foot { margin-top: 14px; font-size: 12px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
+.foot a { color: var(--navy); }
+/* whole-day holidays */
+td.cell.hol { cursor: default; background: repeating-linear-gradient(135deg, var(--holiday-bg) 0 6px, var(--panel) 6px 12px); color: var(--holiday); }
+td.cell.hol:hover { outline: none; }
+thead th.day.hol { background: var(--holiday-bg); color: var(--holiday); }
+thead th.day .hn { display: block; font: 600 10px var(--sans); color: var(--holiday); max-width: 64px; margin: 0 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.holform { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+.holform select, .holform input { font: 14px var(--sans); padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+.holform input { flex: 1; min-width: 180px; }
+.holform button.add { background: var(--holiday); border-color: var(--holiday); color: #fff; }
+.hols { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.hchip { display: inline-flex; align-items: center; gap: 8px; background: var(--holiday-bg); border: 1px solid var(--holiday); color: var(--fg); border-radius: 16px; padding: 4px 6px 4px 12px; font-size: 13px; }
+.hchip b { font-family: var(--mono); font-weight: 600; color: var(--holiday); }
+.hchip button { padding: 2px 8px; border-radius: 12px; font-size: 12px; }
+.hols .none { color: var(--muted); font-size: 13px; }
+@media (max-width: 700px) { .timeline { grid-template-columns: 1fr; } .panel { grid-template-columns: 1fr; } header h1 { font-size: 20px; } }
+@media print { header.band { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .panel, .foot, .legend span:last-child { display: none !important; } .gridwrap { overflow: visible; border: none; } table { min-width: 0; font-size: 10px; } td.cell { height: 28px; min-width: 30px; } body { background: #fff; } @page { size: A3 landscape; margin: 10mm; } }
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+  <div>
+    <h1><small>WTT Design Studio</small>Design Studio Support Tracker</h1>
+    <div class="mandate">MD directive: the Design Studio supports every design team daily for 3 weeks, 02 Nov to 21 Nov 2026. Mark each session Present or Absent and keep the working progress current.</div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b id="k-days">0 / 18</b><span>days elapsed</span></div>
+    <div class="kpi"><b id="k-held">0</b><span>sessions held</span></div>
+    <div class="kpi"><b id="k-att">-</b><span>attendance</span></div>
+    <div class="kpi"><b id="k-prog">0 %</b><span>avg progress</span></div>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <h2>Timeline</h2>
+  <div class="timeline" id="timeline"></div>
+
+  <h2>Daily schedule</h2>
+  <div class="sched" id="sched"></div>
+
+  <h2>Attendance and progress <span class="status" id="status">loading...</span></h2>
+  <div class="gridwrap"><table id="grid"></table></div>
+  <div class="legend">
+    <span><i style="background: var(--present-bg); border: 1px solid var(--present)"></i>P Present (session held)</span>
+    <span><i style="background: var(--absent-bg); border: 1px solid var(--absent)"></i>A Absent (team not available)</span>
+    <span><i style="background: var(--holiday-bg); border: 1px solid var(--holiday)"></i>H Holiday / no session</span>
+    <span><i style="background: repeating-linear-gradient(135deg, var(--holiday-bg) 0 3px, #fff 3px 6px); border: 1px solid var(--holiday)"></i>Whole-day holiday (all teams)</span>
+    <span><i style="background: var(--accent)"></i>has a note</span>
+    <span>Click a cell to mark it. Progress % per team is typed in the last column. Ctrl+P prints the sheet on A3.</span>
+  </div>
+
+  <div class="panel" id="panel" hidden>
+    <div>
+      <div class="sel-title" id="sel-title"></div>
+      <div class="sel-sub" id="sel-sub"></div>
+      <div class="btns">
+        <button class="P" data-s="P">Present</button>
+        <button class="A" data-s="A">Absent</button>
+        <button class="H" data-s="H">Holiday</button>
+        <button data-s="">Clear</button>
+      </div>
+      <div class="row2">
+        <label>Attended by<input class="note" id="who" placeholder="names, comma separated (e.g. Gopikrishnan, Dhivakar)"></label>
+        <label>Timing<span class="times"><input type="time" id="t_from" class="note"> <i>to</i> <input type="time" id="t_to" class="note"></span></label>
+      </div>
+      <input class="note" id="note" placeholder="Working progress note for this session (what was done, which proposal, what is pending)">
+    </div>
+    <div><button class="save" id="save">Save</button></div>
+  </div>
+  <h2>Holidays</h2>
+  <div class="holform">
+    <select id="hol-day" aria-label="Holiday date"></select>
+    <input id="hol-name" placeholder="Holiday name (e.g. Deepavali, Karthigai Deepam)" maxlength="80">
+    <button class="add" id="hol-add">Mark whole day holiday</button>
+  </div>
+  <div class="hols" id="hols"></div>
+
+  <h2>Session log</h2>
+  <div class="gridwrap"><table id="log" class="log"></table></div>
+  <div class="foot"><span>Record file: <span id="file"></span></span><a href="/app">Back to Design Studio</a></div>
+</div>
+
+<script>
+(() => {
+  const TEAMS = [
+    { key: "civil", name: "Civil layout", time: "10:00 - 11:00" },
+    { key: "pid", name: "P&ID", time: "11:00 - 12:00" },
+    { key: "mech", name: "Mechanical design 3D", time: "12:00 - 13:00" },
+    { key: "hf", name: "HF drawing", time: "14:00 - 15:00" },
+    { key: "elec", name: "Electrical", time: "15:00 - 16:00" },
+    { key: "anim", name: "3D animation", time: "16:00 - 17:00" },
+  ];
+  const START = new Date(2026, 10, 2);                 // Monday 02 Nov 2026
+  const DAYS = [];                                     // Mon - Sat, 3 weeks
+  for (let w = 0; w < 3; w++) for (let d = 0; d < 6; d++) {
+    const dt = new Date(START); dt.setDate(START.getDate() + w * 7 + d);
+    DAYS.push({ id: `w${w + 1}d${d + 1}`, week: w + 1, date: dt });
+  }
+  const DN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], MN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const fmt = (d) => `${String(d.getDate()).padStart(2, "0")} ${MN[d.getMonth()]}`;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const isToday = (d) => d.getTime() === today.getTime();
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+  let cells = {}, teams = {}, holidays = {}, sel = null, draft = { s: "", note: "" };
+  const $ = (id) => document.getElementById(id);
+  const isHol = (d) => !!holidays[d.id];
+  const work = () => DAYS.filter((x) => !isHol(x));          // working days = the 18 minus whole-day holidays
+
+  function renderTimeline() {
+    $("timeline").innerHTML = [1, 2, 3].map((w) => {
+      const all = DAYS.filter((x) => x.week === w), ds = all.filter((x) => !isHol(x));
+      const done = ds.filter((x) => x.date <= today).length, nh = all.length - ds.length;
+      return `<div class="tl"><div class="bar" style="width:${ds.length ? (done / ds.length) * 100 : 100}%"></div><b>Week ${w}</b><span>${fmt(all[0].date)} - ${fmt(all[5].date)} &middot; ${done}/${ds.length} days${nh ? ` &middot; ${nh} holiday${nh > 1 ? "s" : ""}` : ""}</span></div>`;
+    }).join("");
+  }
+  $("hol-day").innerHTML = DAYS.map((d) => `<option value="${d.id}">${DN[d.date.getDay()]} ${fmt(d.date)} (week ${d.week})</option>`).join("");
+  { const t = DAYS.find((d) => d.date >= today); if (t) $("hol-day").value = t.id; }
+  $("sched").innerHTML = TEAMS.map((t) => `<div class="slot"><b>${t.time}</b><span>${t.name}</span></div>`).join("");
+
+  function render() {
+    const g = $("grid");
+    let h = "<thead><tr><th class='team' rowspan='2'>Session</th>";
+    for (let w = 1; w <= 3; w++) h += `<th class='wk' colspan='6'>Week ${w}</th>`;
+    h += "<th rowspan='2' class='wk'>Summary &middot; progress</th></tr><tr>";
+    for (const d of DAYS) {
+      const hn = isHol(d) ? holidays[d.id].name : "";
+      h += `<th class='day${isToday(d.date) ? " today" : ""}${hn ? " hol" : ""}'${hn ? ` title='${esc(hn)}'` : ""}>${fmt(d.date)}<small>${DN[d.date.getDay()]}</small>${hn ? `<span class='hn'>${esc(hn)}</span>` : ""}</th>`;
+    }
+    h += "</tr></thead><tbody>";
+    let held = 0, abs = 0, progSum = 0;
+    for (const t of TEAMS) {
+      h += `<tr><th class='team'><b>${t.name}</b><span>${t.time}</span></th>`;
+      let p = 0, a = 0;
+      for (const d of DAYS) {
+        const k = `${d.id}_${t.key}`, c = cells[k] || {};
+        if (isHol(d)) {                                       // whole-day holiday: not markable, not counted
+          h += `<td class='cell hol${isToday(d.date) ? " today" : ""}' title='${esc(holidays[d.id].name + " - holiday")}'><span class='m'>H</span></td>`;
+          continue;
+        }
+        if (c.s === "P") p++; if (c.s === "A") a++;
+        const tm = c.t_from || c.t_to ? `${c.t_from || "?"}-${c.t_to || "?"}` : "";
+        const tip = t.name + " " + fmt(d.date) + (tm ? " " + tm : "") + (c.who ? " | " + c.who : "") + (c.note ? " | " + c.note : "");
+        h += `<td class='cell ${c.s || ""}${isToday(d.date) ? " today" : ""}${sel === k ? " sel" : ""}' data-k='${k}' tabindex='0' title='${esc(tip)}'><span class='m'>${c.s || ""}</span>${tm ? `<span class='t'>${esc(tm)}</span>` : ""}${c.who ? `<span class='w'>${esc(c.who)}</span>` : ""}${c.note ? "<span class='n'></span>" : ""}</td>`;
+      }
+      held += p; abs += a;
+      const pr = Number((teams[t.key] || {}).progress || 0); progSum += pr;
+      const att = p + a ? Math.round((p / (p + a)) * 100) + " %" : "-";
+      h += `<td class='sum'><div class='att'><i class='p'>P ${p}</i><i class='a'>A ${a}</i><i>att ${att}</i></div>
+        <div class='prog'><div class='track'><div class='fill' style='width:${pr}%'></div></div><input type='number' min='0' max='100' step='5' value='${pr}' data-team='${t.key}' id='prog-${t.key}' aria-label='${t.name} progress %'><small>%</small></div></td></tr>`;
+    }
+    g.innerHTML = h + "</tbody>";
+    const wd = work();
+    $("k-days").textContent = `${wd.filter((x) => x.date <= today).length} / ${wd.length}`;
+    renderTimeline();
+    renderHolidays();
+    $("k-held").textContent = held;
+    $("k-att").textContent = held + abs ? Math.round((held / (held + abs)) * 100) + " %" : "-";
+    $("k-prog").textContent = Math.round(progSum / TEAMS.length) + " %";
+    g.querySelectorAll("td.cell:not(.hol)").forEach((td) => {
+      td.addEventListener("click", () => select(td.dataset.k));
+      td.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(td.dataset.k); } });
+    });
+    g.querySelectorAll("input[data-team]").forEach((inp) => inp.addEventListener("change", () => saveProgress(inp.dataset.team, inp.value)));
+    renderLog();
+  }
+
+  function renderLog() {
+    const rows = [];
+    for (const d of DAYS) if (isHol(d)) rows.push({ d, t: { name: "All teams", time: "" }, c: { s: "H", note: holidays[d.id].name, at: holidays[d.id].at, by: holidays[d.id].by } });
+    else for (const t of TEAMS) {
+      const c = cells[`${d.id}_${t.key}`];
+      if (c && (c.s || c.note || c.who)) rows.push({ d, t, c });
+    }
+    const lbl = { P: "Present", A: "Absent", H: "Holiday" };
+    let h = "<thead><tr><th>Date</th><th>Session</th><th>Status</th><th>Timing</th><th>Attended by</th><th>Working progress note</th><th>Marked</th></tr></thead><tbody>";
+    if (!rows.length) h += "<tr><td colspan='7' style='color: var(--muted)'>No sessions marked yet. Click a cell above to record the first one.</td></tr>";
+    for (const { d, t, c } of rows) {
+      h += `<tr><td class='mono'>${DN[d.date.getDay()]} ${fmt(d.date)}</td><td><b>${t.name}</b> <span style='color: var(--muted)'>${t.time}</span></td><td class='st ${c.s || ""}'>${lbl[c.s] || "-"}</td><td class='mono'>${esc(c.t_from || "")}${c.t_from || c.t_to ? " - " : ""}${esc(c.t_to || "")}</td><td>${esc(c.who || "")}</td><td>${esc(c.note || "")}</td><td class='mono' style='color: var(--muted)'>${esc((c.at || "") + (c.by ? " " + c.by : ""))}</td></tr>`;
+    }
+    $("log").innerHTML = h + "</tbody>";
+  }
+
+  function select(k) {
+    sel = k;
+    const [dayId, team] = k.split("_");
+    const d = DAYS.find((x) => x.id === dayId), t = TEAMS.find((x) => x.key === team), c = cells[k] || {};
+    const slot = t.time.split(" - ");
+    draft = { s: c.s || "", note: c.note || "", who: c.who || "", t_from: c.t_from || slot[0], t_to: c.t_to || slot[1] };
+    $("sel-title").textContent = `${t.name} - ${DN[d.date.getDay()]} ${fmt(d.date)} 2026`;
+    $("sel-sub").textContent = `scheduled ${t.time}` + (c.at ? ` - last marked ${c.at}${c.by ? " by " + c.by : ""}` : "");
+    $("note").value = draft.note; $("who").value = draft.who; $("t_from").value = draft.t_from; $("t_to").value = draft.t_to;
+    $("panel").hidden = false;
+    paintButtons();
+    render();
+    $("panel").scrollIntoView({ block: "nearest" });
+  }
+  function paintButtons() { document.querySelectorAll(".btns button").forEach((b) => b.classList.toggle("on", b.dataset.s === draft.s && draft.s !== "")); }
+  document.querySelectorAll(".btns button").forEach((b) => b.addEventListener("click", () => { draft.s = b.dataset.s; paintButtons(); }));
+  $("note").addEventListener("input", (e) => { draft.note = e.target.value; });
+  $("who").addEventListener("input", (e) => { draft.who = e.target.value; });
+  $("t_from").addEventListener("input", (e) => { draft.t_from = e.target.value; });
+  $("t_to").addEventListener("input", (e) => { draft.t_to = e.target.value; });
+  function setStatus(msg, err) { const s = $("status"); s.textContent = msg; s.classList.toggle("err", !!err); }
+
+  async function api(path, body) {
+    const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+    const j = await r.json();
+    if (!r.ok || j.error) throw new Error(j.error || r.statusText);
+    return j;
+  }
+  function renderHolidays() {
+    const hs = DAYS.filter(isHol);
+    $("hols").innerHTML = hs.length
+      ? hs.map((d) => `<span class="hchip"><b>${DN[d.date.getDay()]} ${fmt(d.date)}</b>${esc(holidays[d.id].name)}<button data-day="${d.id}" aria-label="Remove holiday ${fmt(d.date)}">Remove</button></span>`).join("")
+      : `<span class="none">No whole-day holidays. Pick a date above to mark one; its sessions are left out of the attendance counts.</span>`;
+    $("hols").querySelectorAll("button[data-day]").forEach((b) => b.addEventListener("click", () => setHoliday(b.dataset.day, false)));
+  }
+  async function setHoliday(day, on, name) {
+    const d = DAYS.find((x) => x.id === day);
+    if (on && DAYS.some((x) => x.id === day) && TEAMS.some((t) => (cells[`${day}_${t.key}`] || {}).s === "P")
+        && !confirm(`${fmt(d.date)} already has sessions marked Present. Mark it a holiday anyway? (the marks are kept, just not counted)`)) return;
+    try { apply(await api("/api/tracker/holiday", { day, on, name })); setStatus((on ? "Holiday marked " : "Holiday removed ") + new Date().toLocaleTimeString()); if (on) $("hol-name").value = ""; }
+    catch (e) { setStatus("Could not save the holiday: " + e.message, true); }
+  }
+  $("hol-add").addEventListener("click", () => setHoliday($("hol-day").value, true, $("hol-name").value.trim()));
+
+  function apply(j) { cells = j.cells || {}; teams = j.teams || {}; holidays = j.holidays || {}; if (j.file) $("file").textContent = j.file; render(); }
+
+  $("save").addEventListener("click", async () => {
+    if (!sel) return;
+    try { $("save").disabled = true; apply(await api("/api/tracker/cell", { k: sel, s: draft.s, note: draft.note.trim(), who: draft.who.trim(), t_from: draft.t_from, t_to: draft.t_to })); setStatus("Saved " + new Date().toLocaleTimeString()); }
+    catch (e) { setStatus("Could not save: " + e.message, true); }
+    finally { $("save").disabled = false; }
+  });
+  async function saveProgress(team, v) {
+    const pr = Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
+    try { apply(await api("/api/tracker/team", { team, progress: pr })); setStatus("Progress saved " + new Date().toLocaleTimeString()); }
+    catch (e) { setStatus("Could not save the progress figure: " + e.message, true); }
+  }
+
+  render();
+  api("/api/tracker").then((j) => { apply(j); setStatus("saved on this PC, shared by everyone who opens this page"); })
+    .catch((e) => setStatus("Could not load the record: " + e.message, true));
+  setInterval(() => api("/api/tracker").then(apply).catch(() => {}), 30000);   // pick up marks made from other windows
+})();
+</script>
+</body>
+</html>

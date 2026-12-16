@@ -1,0 +1,29 @@
+# credentials - this PC only, never in the repo
+.env
+*.env
+cache/costing_session.json
+
+# caches / indexes built on this PC (share index 94 MB, fittings, catalogs)
+cache/
+
+# generated designs, drawings, logs
+AI-DESIGNS/
+*.log
+
+# python
+__pycache__/
+*.pyc
+*.pyo
+
+# node / vite
+ui/node_modules/
+ui/.vite/
+
+# editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+~$*
+*.bak
+*.tmp
