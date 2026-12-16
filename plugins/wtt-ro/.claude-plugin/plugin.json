@@ -1,0 +1,7 @@
+{
+  "name": "wtt-ro",
+  "version": "0.1.0",
+  "description": "WTT RO: Solid Edge control from chat plus the WTT RO skid skills - RO sizing and complete skid design, editable skid builder, and XpresRoute piping.",
+  "author": { "name": "WTT International" },
+  "keywords": ["solid-edge", "ro-skid", "reverse-osmosis", "piping", "xpresroute", "wtt"]
+}

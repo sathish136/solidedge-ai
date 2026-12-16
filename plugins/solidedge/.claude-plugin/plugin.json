@@ -1,0 +1,6 @@
+{
+  "name": "solidedge",
+  "version": "0.1.0",
+  "description": "Control Siemens Solid Edge on this Windows PC from chat: model parts, make drawings, export files.",
+  "author": { "name": "Administrator" }
+}

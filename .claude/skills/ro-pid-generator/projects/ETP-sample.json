@@ -1,0 +1,14 @@
+{
+  "project": "SAMPLE-ETP",
+  "system": "ETP",
+  "flow_m3d": 200,
+  "hours": 20,
+  "overrides": {
+    "AT": {
+      "name": "Aeration tank (extended)",
+      "sizing": {
+        "hrt_h": 24
+      }
+    }
+  }
+}

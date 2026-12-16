@@ -1,0 +1,64 @@
+{
+  "code": "DM",
+  "title": "Demineralisation plant",
+  "trains": [
+    {
+      "title": "DM plant",
+      "from": "Raw water",
+      "to": "DM water to service",
+      "steps": [
+        {
+          "id": "RWT",
+          "unit": "raw_tank"
+        },
+        {
+          "id": "FP",
+          "unit": "feed_pump"
+        },
+        {
+          "id": "PSF",
+          "unit": "psf"
+        },
+        {
+          "id": "ACF",
+          "unit": "acf"
+        },
+        {
+          "id": "SAC",
+          "unit": "sac",
+          "dosing": [
+            "HCl (regeneration)"
+          ]
+        },
+        {
+          "id": "DG",
+          "unit": "degasser"
+        },
+        {
+          "id": "DGP",
+          "unit": "transfer_pump",
+          "name": "Degassed water pumps"
+        },
+        {
+          "id": "SBA",
+          "unit": "sba",
+          "dosing": [
+            "NaOH (regeneration)"
+          ]
+        },
+        {
+          "id": "MB",
+          "unit": "mixed_bed"
+        },
+        {
+          "id": "DMT",
+          "unit": "treated_tank",
+          "name": "DM water tank"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Regeneration waste from SAC, SBA and MB goes to the neutralization pit."
+  ]
+}

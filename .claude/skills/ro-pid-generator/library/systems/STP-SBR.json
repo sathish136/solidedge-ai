@@ -1,0 +1,81 @@
+{
+  "code": "STP-SBR",
+  "title": "Sewage treatment plant (SBR)",
+  "trains": [
+    {
+      "title": "Liquid line",
+      "from": "Raw sewage",
+      "to": "Treated water to reuse",
+      "steps": [
+        {
+          "id": "SC",
+          "unit": "bar_screen"
+        },
+        {
+          "id": "FS",
+          "unit": "fine_screen"
+        },
+        {
+          "id": "EQT",
+          "unit": "equalization_tank"
+        },
+        {
+          "id": "LP",
+          "unit": "feed_pump",
+          "name": "Raw sewage lift pumps"
+        },
+        {
+          "id": "SBR",
+          "unit": "sbr_tank"
+        },
+        {
+          "id": "CCT",
+          "unit": "chlorine_contact_tank",
+          "dosing": [
+            "NaOCl"
+          ]
+        },
+        {
+          "id": "FFP",
+          "unit": "filter_feed_pump"
+        },
+        {
+          "id": "PSF",
+          "unit": "psf"
+        },
+        {
+          "id": "ACF",
+          "unit": "acf"
+        },
+        {
+          "id": "TWT",
+          "unit": "treated_tank"
+        }
+      ]
+    },
+    {
+      "title": "Sludge handling",
+      "line": "sludge",
+      "flow_factor": 0.03,
+      "from": "Excess sludge from SBR",
+      "to": "Filtrate to equalization tank",
+      "steps": [
+        {
+          "id": "SHT",
+          "unit": "sludge_holding_tank"
+        },
+        {
+          "id": "SLP",
+          "unit": "sludge_pump"
+        },
+        {
+          "id": "DEW",
+          "unit": "filter_press",
+          "dosing": [
+            "Polyelectrolyte"
+          ]
+        }
+      ]
+    }
+  ]
+}

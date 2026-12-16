@@ -1,0 +1,51 @@
+{
+  "project": "SAMPLE-CUSTOM",
+  "flow_m3d": 120,
+  "hours": 20,
+  "custom_system": {
+    "code": "CUSTOM",
+    "title": "Iron removal + softener",
+    "trains": [
+      {
+        "title": "Treatment line",
+        "from": "Borewell",
+        "to": "To service",
+        "steps": [
+          {
+            "id": "RWT",
+            "unit": "raw_tank"
+          },
+          {
+            "id": "FP",
+            "unit": "feed_pump"
+          },
+          {
+            "id": "IRF",
+            "unit": "iron_filter",
+            "dosing": [
+              "KMnO4"
+            ]
+          },
+          {
+            "id": "SOF",
+            "unit": "softener",
+            "dosing": [
+              "Brine (regeneration)"
+            ]
+          },
+          {
+            "id": "UV",
+            "unit": "uv"
+          },
+          {
+            "id": "TWT",
+            "unit": "treated_tank",
+            "dosing": [
+              "NaOCl"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

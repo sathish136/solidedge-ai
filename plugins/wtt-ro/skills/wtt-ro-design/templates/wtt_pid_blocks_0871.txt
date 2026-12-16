@@ -1,0 +1,111 @@
+3PBV	3.82	3.82
+3PBV_SYM	3.56	5.69
+AB	8.47	1.93
+AGV	4.58	4.58
+ARROW 2	1.49	1.74
+ARV	6.9	6.9
+Arrow	0.52	1.57
+BALL VALVE	1.53	2.67
+BF	4.26	4.26
+BFV	5.1	5.1
+BFV 1	3.9	1.85
+BV	3.09	3.09
+BV-BIG	1.45	2.52
+Clipboard10280	14.44	2.74
+Clipboard1121	3.3	3.3
+Clipboard11241	44.85	120.52
+Clipboard12180	18.4	40.98
+Clipboard12201	29.96	3.36
+Clipboard12297	4.14	5.0
+Clipboard13287	2.38	6.91
+Clipboard13565	3.53	7.65
+Clipboard13572	1.33	2.79
+Clipboard16146	5.79	12.09
+Clipboard16607	3.99	3.99
+Clipboard17222	5.9	4.4
+Clipboard17640	4.91	3.8
+Clipboard17976	6.93	3.45
+Clipboard18187	6.44	3.49
+Clipboard18612	2.98	4.93
+Clipboard18720	7.84	2.56
+Clipboard18777	1.91	4.84
+Clipboard19131	2.67	6.24
+Clipboard19467	2.97	4.22
+Clipboard19958	5.95	5.07
+Clipboard22725	26.78	4.71
+Clipboard23498	25.11	5.14
+Clipboard24706	14.48	7.78
+Clipboard25037	10.51	10.64
+Clipboard26325	1.69	2.93
+Clipboard26436	4.54	6.11
+Clipboard2687	5.2	2.52
+Clipboard27967	6.31	6.38
+Clipboard28250	7.06	6.57
+Clipboard28778	44.85	120.52
+Clipboard28901	3.16	5.71
+Clipboard2934	4.26	4.26
+Clipboard29356	8.15	6.39
+Clipboard30740	11.29	3.79
+Clipboard30957	5.64	6.39
+Clipboard32093	2.94	6.54
+Clipboard3301	1.9	4.2
+Clipboard351	3.1	6.33
+Clipboard3543	3.18	3.32
+Clipboard3751	4.35	7.54
+Clipboard391	8.65	15.52
+Clipboard4260	2.55	2.55
+Clipboard5371	5.16	3.77
+Clipboard5791	3.58	4.27
+Clipboard6253	4.65	4.18
+Clipboard671	6.36	5.53
+Clipboard6763	6.03	3.48
+Clipboard7270	5.91	5.03
+Clipboard7834	6.58	5.0
+Clipboard7959	6.31	3.88
+Clipboard8613	510.51	363.55
+Clipboard8625	2.73	5.59
+Clipboard9068	6.03	4.41
+Clipboard9404	6.46	4.23
+Clipboard9429	6.26	4.56
+DIR	3.34	11.21
+DO	4.57	4.57
+Diffuser Elevation View	1.49	0.42
+EBV-01	3.24	4.49
+EBV-0196	3.03	3.03
+EMFM	4.03	4.03
+FA	4.84	4.84
+FIT	6.34	3.33
+GLV	6.54	6.54
+GV	6.54	6.54
+GV1	4.48	4.48
+GV_	3.28	3.4
+HPP	2.65	6.25
+INLINE DOSING UNIT	5.13	5.13
+INV	5.13	5.13
+KNIFE GATE VALVE	3.49	3.49
+LF	3.57	2.31
+LH	4.32	4.32
+LOGO_NEW	15.44	21.89
+LT	5.32	5.32
+NM	5.6	5.74
+NRV	3.01	3.01
+PBFV	6.9	6.9
+PBV	4.58	4.58
+PH	3.85	3.85
+PI	5.32	5.32
+PT	5.32	5.32
+PUMP	6.89	4.24
+SBV	3.3	3.3
+SCREENER	14.69	12.05
+SCREW PRESS	16.69	3.22
+SDFFSAG	20.66	3.95
+SE2	9.06	12.64
+SM	5.13	5.13
+SMP 1	10.47	6.45
+VESSEL	22.31	3.92
+YS	3.3	3.3
+air blower-1	15.37	20.76
+cip tank 1200lit	32.35	37.88
+cooling tower	8.05	11.17
+degassor tower	5.99	9.05
+lamella	46.21	13.66
